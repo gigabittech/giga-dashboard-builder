@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <!-- =====================================================================
+         Root App Template
+         ===================================================================== -->
+    <t t-name="giga_dashboard.App">
+        <div class="giga-dashboard-app" t-ref="app">
+
+            <!-- Loading Screen -->
+            <t t-if="isLoading">
+                <div class="giga-widget-state" style="height:100vh;">
+                    <div class="giga-spinner giga-spinner--lg"/>
+                    <span>Loading dashboard…</span>
+                </div>
+            </t>
+
+            <!-- Load Error -->
+            <t t-elif="store.state.loadError">
+                <div class="giga-widget-state giga-widget-state--error" style="height:100vh;">
+                    <i class="fa fa-exclamation-triangle fa-2x"/>
+                    <strong>Failed to load dashboard</strong>
+                    <span t-esc="store.state.loadError"/>
+                </div>
+            </t>
+
+            <!-- Main Canvas -->
+            <t t-else="">
+                <!-- Toolbar -->
+                <div class="giga-toolbar" t-att-class="{'giga-fullscreen-toolbar': fullscreenMgr.isFullscreen()}">
+                    <i class="fa fa-tachometer" style="color:var(--giga-primary);font-size:1.2rem;"/>
+                    <span class="giga-toolbar__title" t-esc="dashboard.name"/>
+
+                    <!-- Date Filter -->
+                    <GigaDateFilter
+                        currentFilter="store.state.dateFilter"
+                        onFilterChange.bind="onDateFilterChange"
+                    />
+
+                    <div class="giga-toolbar__spacer"/>
+
+                    <div class="giga-toolbar__actions">
+
+                        <!-- Saving indicator -->
+                        <span t-if="isSaving" style="font-size:0.8rem;color:var(--giga-text-muted);">
+                            <div class="giga-spinner giga-spinner--sm" style="display:inline-block;margin-right:4px;"/>
+                            Saving…
+                        </span>
+
+                        <!-- Refresh -->
+                        <button class="giga-btn giga-btn--ghost giga-btn--icon-only"
+                            t-on-click="refreshAll" title="Refresh all widgets">
+                            <i class="fa fa-refresh"/>
+                        </button>
+
+                        <!-- Edit Mode Toggle -->
+                        <t t-if="!isTemplate">
+                            <button class="giga-btn giga-btn--secondary"
+                                t-att-class="{'giga-btn--edit-active': isEditMode}"
+                                t-on-click="toggleEditMode">
+                                <i t-attf-class="fa #{isEditMode ? 'fa-check' : 'fa-pencil'}"/>
+                                <span t-esc="isEditMode ? 'Done Editing' : 'Edit Layout'"/>
+                            </button>
+                        </t>
+
+                        <!-- Add Widget -->
+                        <t t-if="!isTemplate">
+                            <button class="giga-btn giga-btn--primary" t-on-click="openWizard">
+                                <i class="fa fa-plus"/>
+                                Add Widget
+                            </button>
+                        </t>
+
+                        <!-- Template notice + Duplicate -->
+                        <t t-if="isTemplate">
+                            <span style="font-size:0.8rem;color:var(--giga-text-muted);padding:0 8px;">
+                                <i class="fa fa-lock"/> Template — duplicate to edit
+                            </span>
+                        </t>
+
+                        <!-- Export Dropdown -->
+                        <div style="position:relative">
+                            <button class="giga-btn giga-btn--secondary giga-btn--icon-only"
+                                t-on-click.prevent="() => ui.showExportMenu = !ui.showExportMenu"
+                                title="Export">
+                                <i class="fa fa-download"/>
+                            </button>
+                            <div t-if="ui.showExportMenu"
+                                style="position:absolute;right:0;top:44px;background:white;border:1px solid var(--giga-border);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:4px;min-width:160px;z-index:1000;">
+                                <button class="giga-btn giga-btn--ghost" style="width:100%;justify-content:flex-start;"
+                                    t-on-click="exportPDF">
+                                    <i class="fa fa-file-pdf-o"/> Export PDF
+                                </button>
+                                <button class="giga-btn giga-btn--ghost" style="width:100%;justify-content:flex-start;"
+                                    t-on-click="exportPNG">
+                                    <i class="fa fa-file-image-o"/> Export PNG
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Fullscreen -->
+                        <button class="giga-btn giga-btn--ghost giga-btn--icon-only"
+                            t-on-click="toggleFullscreen" title="Fullscreen">
+                            <i class="fa fa-expand"/>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Canvas -->
+                <div class="giga-canvas" t-ref="canvas">
+                    <div t-att-class="getGridClass()" t-ref="grid">
+
+                        <!-- Empty State -->
+                        <t t-if="!hasWidgets">
+                            <div class="giga-empty-state">
+                                <div class="giga-empty-state__icon">
+                                    <i class="fa fa-tachometer"/>
+                                </div>
+                                <div class="giga-empty-state__title">Your dashboard is empty</div>
+                                <div class="giga-empty-state__subtitle">
+                                    Add your first widget to start visualising your Odoo data.
+                                    Create a widget in under 60 seconds with the guided wizard.
+                                </div>
+                                <button class="giga-btn giga-btn--primary giga-btn--lg"
+                                    t-on-click="openWizard">
+                                    <i class="fa fa-plus"/> Add First Widget
+                                </button>
+                            </div>
+                        </t>
+
+                        <!-- Widget Cells -->
+                        <t t-foreach="widgets" t-as="widget" t-key="widget.id">
+                            <GigaWidgetCell
+                                widget="widget"
+                                dataState="getDataState(widget.id)"
+                                isEditMode="isEditMode"
+                                onDelete.bind="deleteWidget"
+                                onDuplicate.bind="duplicateWidget"
+                                onRefresh.bind="refreshWidget"
+                            />
+                        </t>
+
+                        <!-- Add Widget Card (edit mode) -->
+                        <t t-if="isEditMode and !isTemplate">
+                            <div class="giga-add-widget-card" t-on-click="openWizard">
+                                <i class="fa fa-plus-circle"/>
+                                <span>Add Widget</span>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+
+            <!-- Widget Wizard Modal -->
+            <t t-if="ui.showWizard">
+                <GigaWidgetWizard
+                    dashboardId="dashboard.id"
+                    onClose.bind="closeWizard"
+                    onSuccess.bind="onWidgetCreated"
+                />
+            </t>
+
+            <!-- Toast Notifications -->
+            <div class="giga-toast-container">
+                <t t-foreach="ui.toasts" t-as="toast" t-key="toast.id">
+                    <div t-attf-class="giga-toast giga-toast--#{toast.type}">
+                        <i t-attf-class="fa #{toast.type === 'success' ? 'fa-check-circle' : toast.type === 'error' ? 'fa-times-circle' : 'fa-info-circle'}"/>
+                        <span t-esc="toast.message"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <!-- =====================================================================
+         Date Filter Template
+         ===================================================================== -->
+    <t t-name="giga_dashboard.DateFilter">
+        <div class="giga-date-filter">
+            <t t-foreach="presets" t-as="preset" t-key="preset.key">
+                <button
+                    t-attf-class="giga-date-pill #{isActive(preset.key) ? 'active' : ''}"
+                    t-on-click="() => selectPreset(preset)">
+                    <t t-esc="preset.label"/>
+                </button>
+            </t>
+            <t t-if="state.showCustom">
+                <div class="giga-date-custom">
+                    <input type="date" t-model="state.customFrom"/>
+                    <span>→</span>
+                    <input type="date" t-model="state.customTo"/>
+                    <button class="giga-btn giga-btn--primary giga-btn--sm"
+                        t-on-click="applyCustom">Apply</button>
+                </div>
+            </t>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giga Dashboard Builder - Beautiful Drag-and-Drop Dashboards</title>
+    <style>
+        body { font-family: 'Inter', 'Segoe UI', sans-serif; margin: 0; padding: 0; color: #334155; line-height: 1.6; }
+        .hero { background: linear-gradient(135deg, #4f46e5 0%, #818cf8 100%); color: white; padding: 80px 40px; text-align: center; }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1px; }
+        .hero p { font-size: 1.25rem; font-weight: 300; margin-bottom: 30px; opacity: 0.9; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 60px 40px; max-width: 1200px; margin: 0 auto; }
+        .feature-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); transition: transform 0.2s; border-top: 4px solid #4f46e5; }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .feature-card h3 { color: #1e293b; font-size: 1.25rem; margin-top: 0; }
+        .feature-card i { font-size: 2rem; color: #4f46e5; margin-bottom: 15px; display: block; }
+        .cta { text-align: center; padding: 60px; background: #f8fafc; }
+        .highlight { font-weight: 700; color: #4f46e5; }
+        .screens { text-align: center; padding: 40px; }
+        .screens img { max-width: 100%; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Giga Dashboard Builder</h1>
+        <p>Beautiful, high-performance drag-and-drop KPI dashboards for any Odoo model. Zero code required. Setup in under 60 seconds.</p>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <i>&#128202;</i>
+            <h3>8 Powerful Chart Types</h3>
+            <p>Bar, Line, Pie, Doughnut, Area, Counter, KPI Card (with trend), and Data Table. Fully customizable with 8 modern color schemes.</p>
+        </div>
+        <div class="feature-card">
+            <i>&#9889;</i>
+            <h3>Lightning Fast OWL</h3>
+            <p>Built exclusively on the modern OWL framework. Renders 10+ widgets in under 2 seconds. Smooth 60fps drag-and-drop and resizing.</p>
+        </div>
+        <div class="feature-card">
+            <i>&#128200;</i>
+            <h3>Data Engine</h3>
+            <p>Advanced aggregations, custom domains, dynamic date filters, and Group By. Fully respects Odoo access rights and multi-company setup.</p>
+        </div>
+        <div class="feature-card">
+            <i>&#128193;</i>
+            <h3>5 Pre-built Templates</h3>
+            <p>Hit the ground running with out-of-the-box templates for Sales, CRM, Inventory, Accounting, and HR.</p>
+        </div>
+        <div class="feature-card">
+            <i>&#128221;</i>
+            <h3>Interactive Wizard</h3>
+            <p>Our magical step-by-step wizard guarantees non-technical users can build their perfect widget in under a minute. Live preview included!</p>
+        </div>
+        <div class="feature-card">
+            <i>&#128228;</i>
+            <h3>Export Anything</h3>
+            <p>Export widgets to CSV, or instantly generate fully styled PDF and PNG snapshots of your entire dashboard.</p>
+        </div>
+    </div>
+
+    <div class="cta">
+        <h2>Stop Wrestling with Code. Start Visualizing Data.</h2>
+        <p>Giga Dashboard Builder is the most intuitive, performant, and aesthetic way to understand your Odoo 19 data.</p>
+    </div>
+</body>
+</html>

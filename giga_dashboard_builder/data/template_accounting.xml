@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+<data>
+
+    <!-- =====================================================================
+         ACCOUNTING SUMMARY TEMPLATE
+         ===================================================================== -->
+
+    <!-- Dashboard Record -->
+    <record id="template_accounting_dashboard" model="giga.dashboard">
+        <field name="name">Accounting Summary</field>
+        <field name="is_template">True</field>
+        <field name="template_icon">fa-calculator</field>
+        <field name="description">Revenue, expenses, cash flow, and receivables overview.</field>
+        <field name="color">4</field>
+        <field name="layout_json">[]</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="share_type">company</field>
+    </record>
+
+    <record id="widget_acc_revenue" model="giga.dashboard.widget">
+        <field name="name">Revenue</field>
+        <field name="dashboard_id" ref="template_accounting_dashboard"/>
+        <field name="widget_type">kpi_card</field>
+        <field name="model_id" search="[('model','=','account.move.line')]"/>
+        <field name="measure_field_id" search="[('model_id.model','=','account.move.line'),('name','=','credit')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="domain">[("move_id.state","=","posted"),("account_id.account_type","=","income")]</field>
+        <field name="date_field_id" search="[('model_id.model','=','account.move.line'),('name','=','date')]"/>
+        <field name="color_scheme">green</field>
+        <field name="icon">fa-arrow-up</field>
+        <field name="show_trend">True</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="widget_acc_expenses" model="giga.dashboard.widget">
+        <field name="name">Expenses</field>
+        <field name="dashboard_id" ref="template_accounting_dashboard"/>
+        <field name="widget_type">kpi_card</field>
+        <field name="model_id" search="[('model','=','account.move.line')]"/>
+        <field name="measure_field_id" search="[('model_id.model','=','account.move.line'),('name','=','debit')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="domain">[("move_id.state","=","posted"),("account_id.account_type","=","expense")]</field>
+        <field name="date_field_id" search="[('model_id.model','=','account.move.line'),('name','=','date')]"/>
+        <field name="color_scheme">red</field>
+        <field name="icon">fa-arrow-down</field>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="widget_acc_invoices_count" model="giga.dashboard.widget">
+        <field name="name">Open Invoices</field>
+        <field name="dashboard_id" ref="template_accounting_dashboard"/>
+        <field name="widget_type">counter</field>
+        <field name="model_id" search="[('model','=','account.move')]"/>
+        <field name="measure_operation">count</field>
+        <field name="domain">[("move_type","in",["out_invoice","out_refund"]),("state","=","posted"),("payment_state","in",["not_paid","partial"])]</field>
+        <field name="color_scheme">amber</field>
+        <field name="icon">fa-file-text-o</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="widget_acc_cashflow" model="giga.dashboard.widget">
+        <field name="name">Cash Flow Trend</field>
+        <field name="dashboard_id" ref="template_accounting_dashboard"/>
+        <field name="widget_type">area_chart</field>
+        <field name="model_id" search="[('model','=','account.move.line')]"/>
+        <field name="measure_field_id" search="[('model_id.model','=','account.move.line'),('name','=','balance')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','account.move.line'),('name','=','date')]"/>
+        <field name="date_field_id" search="[('model_id.model','=','account.move.line'),('name','=','date')]"/>
+        <field name="domain">[("move_id.state","=","posted")]</field>
+        <field name="color_scheme">indigo</field>
+        <field name="limit">12</field>
+        <field name="sort_order">asc</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="widget_acc_by_journal" model="giga.dashboard.widget">
+        <field name="name">Entries by Journal</field>
+        <field name="dashboard_id" ref="template_accounting_dashboard"/>
+        <field name="widget_type">bar_chart</field>
+        <field name="model_id" search="[('model','=','account.move')]"/>
+        <field name="measure_operation">count</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','account.move'),('name','=','journal_id')]"/>
+        <field name="domain">[("state","=","posted")]</field>
+        <field name="color_scheme">purple</field>
+        <field name="limit">8</field>
+        <field name="sequence">5</field>
+    </record>
+
+    <record id="widget_acc_top_debtors" model="giga.dashboard.widget">
+        <field name="name">Top Debtors</field>
+        <field name="dashboard_id" ref="template_accounting_dashboard"/>
+        <field name="widget_type">data_table</field>
+        <field name="model_id" search="[('model','=','account.move')]"/>
+        <field name="measure_field_id" search="[('model_id.model','=','account.move'),('name','=','amount_residual')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','account.move'),('name','=','partner_id')]"/>
+        <field name="domain">[("move_type","=","out_invoice"),("state","=","posted"),("payment_state","in",["not_paid","partial"])]</field>
+        <field name="color_scheme">red</field>
+        <field name="limit">10</field>
+        <field name="sort_order">desc</field>
+        <field name="sequence">6</field>
+    </record>
+
+    
+
+</data>
+</odoo>

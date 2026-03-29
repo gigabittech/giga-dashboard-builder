@@ -1,0 +1,273 @@
+/* ==========================================================================
+   GIGA DASHBOARD — Widget Type Styles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Chart Container
+   -------------------------------------------------------------------------- */
+.giga-chart-container {
+  position: relative;
+  flex: 1;
+  min-height: 100px;
+  max-height: 400px;
+}
+.giga-chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* --------------------------------------------------------------------------
+   Counter Widget
+   -------------------------------------------------------------------------- */
+.giga-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  text-align: center;
+}
+
+.giga-counter__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.375rem;
+  margin-bottom: var(--sp-1);
+  flex-shrink: 0;
+}
+
+/* Color scheme icon backgrounds */
+.giga-counter--indigo .giga-counter__icon { background: #EEF2FF; color: #4F46E5; }
+.giga-counter--cyan    .giga-counter__icon { background: #ECFEFF; color: #06B6D4; }
+.giga-counter--green   .giga-counter__icon { background: #ECFDF5; color: #10B981; }
+.giga-counter--orange  .giga-counter__icon { background: #FFF7ED; color: #F97316; }
+.giga-counter--red     .giga-counter__icon { background: #FEF2F2; color: #EF4444; }
+.giga-counter--purple  .giga-counter__icon { background: #F5F3FF; color: #8B5CF6; }
+.giga-counter--pink    .giga-counter__icon { background: #FDF2F8; color: #EC4899; }
+.giga-counter--amber   .giga-counter__icon { background: #FFFBEB; color: #F59E0B; }
+
+.giga-counter__value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--giga-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.giga-counter__label {
+  font-size: 0.8125rem;
+  color: var(--giga-text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* --------------------------------------------------------------------------
+   KPI Card Widget
+   -------------------------------------------------------------------------- */
+.giga-kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: var(--sp-4);
+  gap: var(--sp-3);
+}
+
+.giga-kpi__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.giga-kpi__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Reuse counter color schemes */
+.giga-kpi--indigo .giga-kpi__icon { background: #EEF2FF; color: #4F46E5; }
+.giga-kpi--cyan    .giga-kpi__icon { background: #ECFEFF; color: #06B6D4; }
+.giga-kpi--green   .giga-kpi__icon { background: #ECFDF5; color: #10B981; }
+.giga-kpi--orange  .giga-kpi__icon { background: #FFF7ED; color: #F97316; }
+.giga-kpi--red     .giga-kpi__icon { background: #FEF2F2; color: #EF4444; }
+.giga-kpi--purple  .giga-kpi__icon { background: #F5F3FF; color: #8B5CF6; }
+.giga-kpi--pink    .giga-kpi__icon { background: #FDF2F8; color: #EC4899; }
+.giga-kpi--amber   .giga-kpi__icon { background: #FFFBEB; color: #F59E0B; }
+
+.giga-kpi__value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--giga-text-primary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.giga-kpi__trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+}
+.giga-kpi__trend--up   { background: #ECFDF5; color: #059669; }
+.giga-kpi__trend--down { background: #FEF2F2; color: #DC2626; }
+
+.giga-kpi__label {
+  font-size: 0.8125rem;
+  color: var(--giga-text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: auto;
+}
+
+/* Threshold color states */
+.giga-kpi--good   { background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 60%); }
+.giga-kpi--warning { background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 60%); }
+.giga-kpi--danger  { background: linear-gradient(135deg, #FEF2F2 0%, #FFFFFF 60%); }
+.giga-kpi--good   .giga-kpi__value { color: #059669; }
+.giga-kpi--warning .giga-kpi__value { color: #D97706; }
+.giga-kpi--danger  .giga-kpi__value { color: #DC2626; }
+
+/* --------------------------------------------------------------------------
+   Data Table Widget
+   -------------------------------------------------------------------------- */
+.giga-table-container {
+  flex: 1;
+  overflow: auto;
+  border-radius: var(--r-sm);
+}
+
+.giga-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.giga-data-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--giga-surface-2);
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--giga-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--giga-border);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--t-fast);
+}
+.giga-data-table thead th:hover { color: var(--giga-text-primary); }
+.giga-data-table thead th .sort-icon { margin-left: 4px; opacity: 0.5; }
+.giga-data-table thead th.sorted .sort-icon { opacity: 1; color: var(--giga-primary); }
+
+.giga-data-table tbody tr {
+  border-bottom: 1px solid var(--giga-border);
+  transition: background var(--t-fast);
+}
+.giga-data-table tbody tr:hover { background: var(--giga-surface-2); }
+.giga-data-table tbody tr:last-child { border-bottom: none; }
+
+.giga-data-table tbody td {
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--giga-text-secondary);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.giga-table__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-2) var(--sp-3);
+  border-top: 1px solid var(--giga-border);
+  font-size: 0.8125rem;
+  color: var(--giga-text-muted);
+}
+
+.giga-table__csv-btn {
+  font-size: 0.75rem;
+  color: var(--giga-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  transition: background var(--t-fast);
+}
+.giga-table__csv-btn:hover { background: var(--giga-surface-3); }
+
+/* --------------------------------------------------------------------------
+   Loading Skeleton
+   -------------------------------------------------------------------------- */
+.giga-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--giga-surface-2) 25%,
+    var(--giga-border) 50%,
+    var(--giga-surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: giga-shimmer 1.5s infinite;
+  border-radius: var(--r-sm);
+}
+
+.giga-skeleton-chart {
+  height: 120px;
+  width: 100%;
+  border-radius: var(--r-md);
+}
+
+.giga-skeleton-value {
+  height: 40px;
+  width: 60%;
+  margin: 0 auto;
+  border-radius: var(--r-sm);
+}
+
+/* Top-border refresh indicator */
+.giga-widget--refreshing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--giga-primary), var(--giga-accent));
+  animation: giga-progress 1s ease-in-out infinite;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  z-index: 10;
+}
+
+/* --------------------------------------------------------------------------
+   Refresh timestamp badge
+   -------------------------------------------------------------------------- */
+.giga-widget__updated {
+  font-size: 0.7rem;
+  color: var(--giga-text-muted);
+  margin-left: auto;
+  white-space: nowrap;
+}

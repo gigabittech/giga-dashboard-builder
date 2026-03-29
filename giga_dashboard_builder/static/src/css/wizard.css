@@ -1,0 +1,443 @@
+/* ==========================================================================
+   GIGA DASHBOARD — Widget Wizard Styles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Modal Overlay
+   -------------------------------------------------------------------------- */
+.giga-wizard-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  animation: giga-fade-in var(--t-base) ease;
+}
+
+.giga-wizard {
+  background: var(--giga-surface);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: giga-slide-up var(--t-spring);
+}
+
+/* --------------------------------------------------------------------------
+   Wizard Header
+   -------------------------------------------------------------------------- */
+.giga-wizard__header {
+  display: flex;
+  align-items: center;
+  padding: var(--sp-5) var(--sp-6);
+  border-bottom: 1px solid var(--giga-border);
+  gap: var(--sp-4);
+}
+
+.giga-wizard__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--giga-text-primary);
+}
+
+.giga-wizard__subtitle {
+  font-size: 0.875rem;
+  color: var(--giga-text-muted);
+  margin-top: 2px;
+}
+
+.giga-wizard__close {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-full);
+  border: none;
+  background: var(--giga-surface-2);
+  color: var(--giga-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all var(--t-fast);
+}
+.giga-wizard__close:hover {
+  background: var(--giga-danger);
+  color: white;
+}
+
+/* --------------------------------------------------------------------------
+   Step Indicator
+   -------------------------------------------------------------------------- */
+.giga-wizard__steps {
+  display: flex;
+  align-items: center;
+  padding: var(--sp-4) var(--sp-6);
+  border-bottom: 1px solid var(--giga-border);
+  overflow-x: auto;
+  gap: 0;
+}
+
+.giga-wizard__step {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 1;
+  position: relative;
+}
+.giga-wizard__step:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--giga-border);
+  margin: 0 var(--sp-2);
+  border-radius: 1px;
+  transition: background var(--t-base);
+}
+.giga-wizard__step.done:not(:last-child)::after,
+.giga-wizard__step.active:not(:last-child)::after {
+  background: var(--giga-primary);
+}
+
+.giga-wizard__step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all var(--t-base);
+}
+.giga-wizard__step.pending .giga-wizard__step-num {
+  background: var(--giga-border);
+  color: var(--giga-text-muted);
+}
+.giga-wizard__step.active .giga-wizard__step-num {
+  background: var(--giga-primary);
+  color: white;
+  box-shadow: 0 0 0 4px rgba(79,70,229,0.2);
+}
+.giga-wizard__step.done .giga-wizard__step-num {
+  background: var(--giga-success);
+  color: white;
+}
+
+.giga-wizard__step-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--giga-text-muted);
+  white-space: nowrap;
+}
+.giga-wizard__step.active .giga-wizard__step-label { color: var(--giga-primary); font-weight: 600; }
+.giga-wizard__step.done .giga-wizard__step-label   { color: var(--giga-success); }
+
+/* --------------------------------------------------------------------------
+   Wizard Body
+   -------------------------------------------------------------------------- */
+.giga-wizard__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+/* --------------------------------------------------------------------------
+   Step 1 — Widget Type Selector Grid
+   -------------------------------------------------------------------------- */
+.giga-widget-type-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-3);
+}
+
+.giga-widget-type-card {
+  border: 2px solid var(--giga-border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4) var(--sp-3);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  text-align: center;
+  transition: all var(--t-base);
+  background: var(--giga-surface);
+  position: relative;
+  overflow: hidden;
+}
+.giga-widget-type-card:hover {
+  border-color: var(--giga-primary-light);
+  background: var(--giga-surface-3);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.giga-widget-type-card.selected {
+  border-color: var(--giga-primary);
+  background: #EEF2FF;
+  box-shadow: var(--shadow-glow);
+}
+.giga-widget-type-card.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-full);
+  background: var(--giga-primary);
+  color: white;
+  font-size: 0.6875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.giga-widget-type-card__icon {
+  font-size: 1.75rem;
+  color: var(--giga-primary);
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+.giga-widget-type-card__name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--giga-text-primary);
+}
+.giga-widget-type-card__desc {
+  font-size: 0.75rem;
+  color: var(--giga-text-muted);
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Step 2 / 3 / 4 — Form Fields
+   -------------------------------------------------------------------------- */
+.giga-wizard-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.giga-wizard-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--giga-text-secondary);
+}
+.giga-wizard-field .giga-wizard-field__hint {
+  font-size: 0.8125rem;
+  color: var(--giga-text-muted);
+  margin-top: -var(--sp-1);
+}
+
+.giga-wizard-input,
+.giga-wizard-select {
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--giga-border);
+  border-radius: var(--r-sm);
+  font-size: 0.9375rem;
+  color: var(--giga-text-primary);
+  background: var(--giga-surface);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  appearance: none;
+}
+.giga-wizard-input:focus,
+.giga-wizard-select:focus {
+  outline: none;
+  border-color: var(--giga-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Search input with icon */
+.giga-wizard-search {
+  position: relative;
+}
+.giga-wizard-search .giga-wizard-input { padding-left: var(--sp-8); }
+.giga-wizard-search .search-icon {
+  position: absolute;
+  left: var(--sp-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--giga-text-muted);
+  pointer-events: none;
+}
+
+/* Radio Pill Group */
+.giga-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.giga-radio-pill input[type=radio] { display: none; }
+.giga-radio-pill label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--giga-border);
+  border-radius: var(--r-full);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  color: var(--giga-text-secondary);
+  user-select: none;
+}
+.giga-radio-pill input:checked + label {
+  background: var(--giga-primary);
+  color: white;
+  border-color: var(--giga-primary);
+}
+.giga-radio-pill label:hover {
+  border-color: var(--giga-primary-light);
+  color: var(--giga-primary);
+}
+
+/* Color scheme picker */
+.giga-color-picker {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.giga-color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-full);
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all var(--t-fast);
+}
+.giga-color-swatch:hover   { transform: scale(1.15); }
+.giga-color-swatch.active  { border-color: var(--giga-text-primary); box-shadow: var(--shadow-md); }
+.giga-color-swatch--indigo { background: #4F46E5; }
+.giga-color-swatch--cyan   { background: #06B6D4; }
+.giga-color-swatch--green  { background: #10B981; }
+.giga-color-swatch--orange { background: #F97316; }
+.giga-color-swatch--red    { background: #EF4444; }
+.giga-color-swatch--purple { background: #8B5CF6; }
+.giga-color-swatch--pink   { background: #EC4899; }
+.giga-color-swatch--amber  { background: #F59E0B; }
+
+/* --------------------------------------------------------------------------
+   Step 5 — Preview Panel
+   -------------------------------------------------------------------------- */
+.giga-wizard-preview {
+  background: var(--giga-bg);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--giga-border);
+  padding: var(--sp-4);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+.giga-wizard-preview__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--giga-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--sp-3);
+}
+
+/* --------------------------------------------------------------------------
+   Wizard Footer
+   -------------------------------------------------------------------------- */
+.giga-wizard__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-4) var(--sp-6);
+  border-top: 1px solid var(--giga-border);
+  background: var(--giga-surface-2);
+  gap: var(--sp-3);
+}
+
+/* --------------------------------------------------------------------------
+   Validation Error
+   -------------------------------------------------------------------------- */
+.giga-wizard-error {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: var(--r-sm);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: 0.875rem;
+  color: var(--giga-danger);
+}
+
+/* --------------------------------------------------------------------------
+   Date Filter Bar
+   -------------------------------------------------------------------------- */
+.giga-date-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  background: var(--giga-surface-2);
+  border: 1px solid var(--giga-border);
+  border-radius: var(--r-md);
+  padding: var(--sp-1);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.giga-date-pill {
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-full);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  border: none;
+  background: transparent;
+  color: var(--giga-text-secondary);
+  transition: all var(--t-fast);
+}
+.giga-date-pill:hover   { background: var(--giga-surface); color: var(--giga-text-primary); }
+.giga-date-pill.active  {
+  background: var(--giga-primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.giga-date-custom {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2);
+}
+.giga-date-custom input[type=date] {
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--giga-border);
+  border-radius: var(--r-sm);
+  font-size: 0.8125rem;
+  background: var(--giga-surface);
+  color: var(--giga-text-primary);
+}
+.giga-date-custom input:focus {
+  outline: none;
+  border-color: var(--giga-primary);
+}
+
+@media (max-width: 768px) {
+  .giga-widget-type-grid { grid-template-columns: repeat(2, 1fr); }
+  .giga-wizard { max-width: 100%; border-radius: var(--r-lg) var(--r-lg) 0 0; margin-top: auto; }
+  .giga-wizard__steps { display: none; }
+  .giga-date-filter { overflow-x: auto; }
+}

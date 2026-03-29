@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Simple form view for editing widget settings -->
+    <record id="view_giga_dashboard_widget_form" model="ir.ui.view">
+        <field name="name">giga.dashboard.widget.form</field>
+        <field name="model">giga.dashboard.widget</field>
+        <field name="arch" type="xml">
+            <form string="Widget Settings">
+                <sheet>
+                    <group string="Identity">
+                        <field name="name"/>
+                        <field name="widget_type"/>
+                        <field name="icon"/>
+                        <field name="color_scheme"/>
+                        <field name="sequence"/>
+                    </group>
+                    <group string="Data Source">
+                        <field name="model_id"/>
+                        <field name="measure_field_id"
+                            domain="[('model_id', '=', model_id), ('ttype', 'in', ['integer','float','monetary'])]"/>
+                        <field name="measure_operation"/>
+                        <field name="groupby_field_id"
+                            domain="[('model_id', '=', model_id), ('store', '=', True)]"/>
+                        <field name="date_field_id"
+                            domain="[('model_id', '=', model_id), ('ttype', 'in', ['date','datetime'])]"/>
+                        <field name="domain"/>
+                        <field name="limit"/>
+                        <field name="sort_order"/>
+                    </group>
+                    <group string="KPI / Trend">
+                        <field name="show_trend"/>
+                        <field name="trend_period"
+                            invisible="not show_trend"/>
+                    </group>
+                    <group string="Conditional Formatting">
+                        <field name="use_thresholds"/>
+                        <field name="threshold_good"
+                            invisible="not use_thresholds"/>
+                        <field name="threshold_warning"
+                            invisible="not use_thresholds"/>
+                    </group>
+                    <group string="Date Override">
+                        <field name="override_date_filter"/>
+                        <field name="date_filter_preset"
+                            invisible="not override_date_filter"
+                            required="override_date_filter"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" widget="text" placeholder="Add context notes..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

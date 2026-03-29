@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client action that mounts the OWL dashboard canvas -->
+    <record id="action_giga_dashboard_canvas" model="ir.actions.client">
+        <field name="name">Dashboard Canvas</field>
+        <field name="tag">giga_dashboard_canvas</field>
+        <field name="params">{}</field>
+    </record>
+
+    <!-- Settings action -->
+    <record id="action_giga_dashboard_settings" model="ir.actions.act_window">
+        <field name="name">Dashboard Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'giga_dashboard_builder'}</field>
+    </record>
+</odoo>

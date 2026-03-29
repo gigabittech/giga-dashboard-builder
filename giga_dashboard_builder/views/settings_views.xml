@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_giga_dashboard" model="ir.ui.view">
+        <field name="name">res.config.settings.view.giga_dashboard</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Giga Dashboard Builder"
+                    string="Giga Dashboard Builder" data-key="giga_dashboard_builder">
+                    <h2>Giga Dashboard Builder</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Default Data Limit</span>
+                                <div class="text-muted">
+                                    Default number of data points shown per widget.
+                                </div>
+                                <div class="content-group">
+                                    <field name="giga_dashboard_default_limit" class="o_light_label"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                                <field name="giga_dashboard_enable_export"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="giga_dashboard_enable_export" string="Enable Export"/>
+                                <div class="text-muted">
+                                    Allow users to export dashboards as PDF/PNG and widget data as CSV.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                                <field name="giga_dashboard_enable_fullscreen"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="giga_dashboard_enable_fullscreen" string="Enable Fullscreen Mode"/>
+                                <div class="text-muted">
+                                    Allow users to present dashboards in fullscreen mode.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Auto-Refresh Interval (seconds)</span>
+                                <div class="text-muted">
+                                    Set to 0 to disable. Widgets refresh every N seconds.
+                                </div>
+                                <div class="content-group">
+                                    <field name="giga_dashboard_auto_refresh" class="o_light_label"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+<data>
+
+    <!-- =====================================================================
+         CRM PIPELINE TEMPLATE
+         ===================================================================== -->
+
+    <!-- Dashboard Record -->
+    <record id="template_crm_dashboard" model="giga.dashboard">
+        <field name="name">CRM Pipeline</field>
+        <field name="is_template">True</field>
+        <field name="template_icon">fa-funnel-dollar</field>
+        <field name="description">Lead pipeline, stages, sources, and expected revenue.</field>
+        <field name="color">2</field>
+        <field name="layout_json">[]</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="share_type">company</field>
+    </record>
+
+    <record id="widget_crm_total_leads" model="giga.dashboard.widget">
+        <field name="name">Total Leads</field>
+        <field name="dashboard_id" ref="template_crm_dashboard"/>
+        <field name="widget_type">counter</field>
+        <field name="model_id" search="[('model','=','crm.lead')]"/>
+        <field name="measure_operation">count</field>
+        <field name="domain">[("type","=","lead")]</field>
+        <field name="date_field_id" search="[('model_id.model','=','crm.lead'),('name','=','create_date')]"/>
+        <field name="color_scheme">cyan</field>
+        <field name="icon">fa-users</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="widget_crm_expected_revenue" model="giga.dashboard.widget">
+        <field name="name">Expected Revenue</field>
+        <field name="dashboard_id" ref="template_crm_dashboard"/>
+        <field name="widget_type">kpi_card</field>
+        <field name="model_id" search="[('model','=','crm.lead')]"/>
+        <field name="measure_field_id" search="[('model_id.model','=','crm.lead'),('name','=','expected_revenue')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="domain">[("type","=","opportunity"),("active","=",True)]</field>
+        <field name="date_field_id" search="[('model_id.model','=','crm.lead'),('name','=','create_date')]"/>
+        <field name="color_scheme">indigo</field>
+        <field name="icon">fa-dollar</field>
+        <field name="show_trend">True</field>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="widget_crm_probaility" model="giga.dashboard.widget">
+        <field name="name">Avg Probability</field>
+        <field name="dashboard_id" ref="template_crm_dashboard"/>
+        <field name="widget_type">kpi_card</field>
+        <field name="model_id" search="[('model','=','crm.lead')]"/>
+        <field name="measure_field_id" search="[('model_id.model','=','crm.lead'),('name','=','probability')]"/>
+        <field name="measure_operation">avg</field>
+        <field name="domain">[("type","=","opportunity"),("active","=",True)]</field>
+        <field name="color_scheme">green</field>
+        <field name="icon">fa-percent</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="widget_crm_leads_by_stage" model="giga.dashboard.widget">
+        <field name="name">Opportunities by Stage</field>
+        <field name="dashboard_id" ref="template_crm_dashboard"/>
+        <field name="widget_type">bar_chart</field>
+        <field name="model_id" search="[('model','=','crm.lead')]"/>
+        <field name="measure_operation">count</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','crm.lead'),('name','=','stage_id')]"/>
+        <field name="domain">[("type","=","opportunity"),("active","=",True)]</field>
+        <field name="color_scheme">indigo</field>
+        <field name="limit">10</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="widget_crm_sources" model="giga.dashboard.widget">
+        <field name="name">Lead Sources</field>
+        <field name="dashboard_id" ref="template_crm_dashboard"/>
+        <field name="widget_type">pie_chart</field>
+        <field name="model_id" search="[('model','=','crm.lead')]"/>
+        <field name="measure_operation">count</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','crm.lead'),('name','=','source_id')]"/>
+        <field name="color_scheme">purple</field>
+        <field name="limit">8</field>
+        <field name="sequence">5</field>
+    </record>
+
+    <record id="widget_crm_pipeline_trend" model="giga.dashboard.widget">
+        <field name="name">Pipeline Trend</field>
+        <field name="dashboard_id" ref="template_crm_dashboard"/>
+        <field name="widget_type">line_chart</field>
+        <field name="model_id" search="[('model','=','crm.lead')]"/>
+        <field name="measure_operation">count</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','crm.lead'),('name','=','create_date')]"/>
+        <field name="date_field_id" search="[('model_id.model','=','crm.lead'),('name','=','create_date')]"/>
+        <field name="color_scheme">cyan</field>
+        <field name="limit">12</field>
+        <field name="sort_order">asc</field>
+        <field name="sequence">6</field>
+    </record>
+
+    
+
+</data>
+</odoo>

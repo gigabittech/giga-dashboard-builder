@@ -1,0 +1,7 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_giga_dashboard_user,giga.dashboard user,model_giga_dashboard,group_giga_dashboard_user,1,0,1,0
+access_giga_dashboard_manager,giga.dashboard manager,model_giga_dashboard,group_giga_dashboard_manager,1,1,1,1
+access_giga_dashboard_widget_user,giga.dashboard.widget user,model_giga_dashboard_widget,group_giga_dashboard_user,1,1,1,1
+access_giga_dashboard_widget_manager,giga.dashboard.widget manager,model_giga_dashboard_widget,group_giga_dashboard_manager,1,1,1,1
+access_giga_dashboard_tag_user,giga.dashboard.tag user,model_giga_dashboard_tag,group_giga_dashboard_user,1,0,0,0
+access_giga_dashboard_tag_manager,giga.dashboard.tag manager,model_giga_dashboard_tag,group_giga_dashboard_manager,1,1,1,1

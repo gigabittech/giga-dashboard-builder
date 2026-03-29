@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <!-- Demo: a user-created dashboard mixing widget types -->
+    <record id="demo_my_dashboard" model="giga.dashboard">
+        <field name="name">My Business Overview</field>
+        <field name="is_template">False</field>
+        <field name="description">A sample custom dashboard created from scratch.</field>
+        <field name="color">0</field>
+        <field name="share_type">private</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="layout_json">
+            [
+                {"widget_id": 100, "x": 0, "y": 0, "w": 4, "h": 2},
+                {"widget_id": 101, "x": 4, "y": 0, "w": 4, "h": 2},
+                {"widget_id": 102, "x": 8, "y": 0, "w": 4, "h": 2},
+                {"widget_id": 103, "x": 0, "y": 2, "w": 8, "h": 4}
+            ]
+        </field>
+    </record>
+
+    <record id="demo_widget_1" model="giga.dashboard.widget">
+        <field name="name">Total Sale Orders</field>
+        <field name="dashboard_id" ref="demo_my_dashboard"/>
+        <field name="widget_type">counter</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="measure_operation">count</field>
+        <field name="color_scheme">indigo</field>
+        <field name="icon">fa-shopping-cart</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="demo_widget_2" model="giga.dashboard.widget">
+        <field name="name">Revenue This Month</field>
+        <field name="dashboard_id" ref="demo_my_dashboard"/>
+        <field name="widget_type">kpi_card</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="measure_field_id" search="[('model_id.model','=','sale.order'),('name','=','amount_total')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="domain">[("state","in",["sale","done"])]</field>
+        <field name="date_field_id" search="[('model_id.model','=','sale.order'),('name','=','date_order')]"/>
+        <field name="color_scheme">cyan</field>
+        <field name="icon">fa-dollar</field>
+        <field name="override_date_filter">True</field>
+        <field name="date_filter_preset">this_month</field>
+        <field name="show_trend">True</field>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="demo_widget_3" model="giga.dashboard.widget">
+        <field name="name">Customers</field>
+        <field name="dashboard_id" ref="demo_my_dashboard"/>
+        <field name="widget_type">counter</field>
+        <field name="model_id" search="[('model','=','res.partner')]"/>
+        <field name="measure_operation">count</field>
+        <field name="domain">[("customer_rank","&gt;",0),("active","=",True)]</field>
+        <field name="color_scheme">green</field>
+        <field name="icon">fa-users</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="demo_widget_4" model="giga.dashboard.widget">
+        <field name="name">Sales by Month</field>
+        <field name="dashboard_id" ref="demo_my_dashboard"/>
+        <field name="widget_type">bar_chart</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="measure_field_id" search="[('model_id.model','=','sale.order'),('name','=','amount_total')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','sale.order'),('name','=','date_order')]"/>
+        <field name="date_field_id" search="[('model_id.model','=','sale.order'),('name','=','date_order')]"/>
+        <field name="domain">[("state","in",["sale","done"])]</field>
+        <field name="color_scheme">indigo</field>
+        <field name="limit">12</field>
+        <field name="sort_order">asc</field>
+        <field name="sequence">4</field>
+    </record>
+
+</data>
+</odoo>

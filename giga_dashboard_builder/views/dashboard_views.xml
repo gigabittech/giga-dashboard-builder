@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =====================================================================
+         giga.dashboard VIEWS
+         ===================================================================== -->
+
+    <!-- List View -->
+    <record id="view_giga_dashboard_list" model="ir.ui.view">
+        <field name="name">giga.dashboard.list</field>
+        <field name="model">giga.dashboard</field>
+        <field name="arch" type="xml">
+            <list string="Dashboards" decoration-muted="not active">
+                <field name="color" widget="color_picker" optional="show"/>
+                <field name="name"/>
+                <field name="description" optional="hide"/>
+                <field name="share_type" widget="badge"
+                    decoration-success="share_type == 'company'"
+                    decoration-info="share_type == 'specific'"
+                    decoration-muted="share_type == 'private'"/>
+                <field name="widget_count" string="Widgets"/>
+                <field name="is_default" optional="show"/>
+                <field name="tag_ids" widget="many2many_tags" optional="show"/>
+                <field name="user_id" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="active" optional="hide"/>
+                <button name="action_open_dashboard" type="object" string="Open"
+                    icon="fa-tachometer" class="btn-primary"/>
+                <button name="action_duplicate" type="object" string="Duplicate"
+                    icon="fa-copy"/>
+                <button name="action_set_default" type="object" string="Set Default"
+                    icon="fa-star" invisible="is_default"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_giga_dashboard_kanban" model="ir.ui.view">
+        <field name="name">giga.dashboard.kanban</field>
+        <field name="model">giga.dashboard</field>
+        <field name="arch" type="xml">
+            <kanban class="giga-dashboard-kanban" default_group_by="user_id">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="color"/>
+                <field name="widget_count"/>
+                <field name="share_type"/>
+                <field name="is_template"/>
+                <field name="is_default"/>
+                <field name="tag_ids"/>
+                <field name="user_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card giga-dashboard-card color_{{record.color.raw_value}}">
+                            <div class="giga-dashboard-card-header">
+                                <span t-if="record.is_template.raw_value" class="badge rounded-pill bg-info">Template</span>
+                                <span t-if="record.is_default.raw_value" class="badge rounded-pill bg-success">Default</span>
+                            </div>
+                            <div class="giga-dashboard-card-body">
+                                <h4 class="oe_kanban_content">
+                                    <t t-esc="record.name.value"/>
+                                </h4>
+                                <p class="text-muted" t-if="record.description.value">
+                                    <t t-esc="record.description.value"/>
+                                </p>
+                                <div class="giga-dashboard-card-meta">
+                                    <span><i class="fa fa-th-large"/> <t t-esc="record.widget_count.value"/> widgets</span>
+                                    <span class="ms-2">
+                                        <i t-attf-class="fa fa-{{record.share_type.raw_value == 'private' ? 'lock' : 'users'}}"/>
+                                        <t t-esc="record.share_type.value"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="giga-dashboard-card-footer oe_kanban_footer">
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="tag_ids" widget="many2many_tags"/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="user_id" widget="many2one_avatar_user"/>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <button name="action_open_dashboard" type="object"
+                                        class="btn btn-primary btn-sm w-100">
+                                        <i class="fa fa-tachometer"/> Open Dashboard
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_giga_dashboard_form" model="ir.ui.view">
+        <field name="name">giga.dashboard.form</field>
+        <field name="model">giga.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <header>
+                    <button name="action_open_dashboard" type="object"
+                        string="Open Dashboard" class="btn-primary"
+                        icon="fa-tachometer"/>
+                    <button name="action_set_default" type="object"
+                        string="Set as Default" icon="fa-star"
+                        invisible="is_default"/>
+                    <button name="action_duplicate" type="object"
+                        string="Duplicate" icon="fa-copy"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object"
+                            name="action_open_dashboard" icon="fa-th-large">
+                            <field name="widget_count" string="Widgets" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Template" bg_color="bg-info"
+                        invisible="not is_template"/>
+                    <widget name="web_ribbon" title="Default" bg_color="bg-success"
+                        invisible="not is_default"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Dashboard Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="description" placeholder="Optional description..."/>
+                            <field name="tag_ids" widget="many2many_tags"
+                                options="{'color_field': 'color', 'no_create_edit': True}"/>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                        <group>
+                            <field name="share_type"/>
+                            <field name="shared_user_ids" widget="many2many_tags"
+                                invisible="share_type != 'specific'"
+                                required="share_type == 'specific'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="is_default"/>
+                            <field name="active"/>
+                            <field name="is_template" groups="giga_dashboard_builder.group_giga_dashboard_manager"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_giga_dashboard_search" model="ir.ui.view">
+        <field name="name">giga.dashboard.search</field>
+        <field name="model">giga.dashboard</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="tag_ids"/>
+                <field name="user_id"/>
+                <filter string="My Dashboards" name="my_dashboards" domain="[('user_id', '=', uid)]"/>
+                <filter string="Shared With Me" name="shared_with_me" domain="['|', ('share_type', '=', 'company'), '&amp;', ('share_type', '=', 'specific'), ('shared_user_ids', 'in', [uid])]"/>
+                <separator/>
+                <filter string="Templates" name="templates" domain="[('is_template', '=', True)]"/>
+                <filter string="Default" name="default" domain="[('is_default', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Owner" name="groupby_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Share Type" name="groupby_share" context="{'group_by': 'share_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_giga_dashboard_list" model="ir.actions.act_window">
+        <field name="name">My Dashboards</field>
+        <field name="res_model">giga.dashboard</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('is_template', '=', False)]</field>
+        <field name="context">{'search_default_my_dashboards': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first dashboard!
+            </p>
+            <p>
+                Build beautiful KPI dashboards from any Odoo data — in seconds.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_giga_dashboard_templates" model="ir.actions.act_window">
+        <field name="name">Dashboard Templates</field>
+        <field name="res_model">giga.dashboard</field>
+        <field name="view_mode">kanban,tree</field>
+        <field name="domain">[('is_template', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No templates installed.
+            </p>
+        </field>
+    </record>
+
+    <!-- =====================================================================
+         giga.dashboard.tag VIEWS
+         ===================================================================== -->
+
+    <record id="view_giga_dashboard_tag_list" model="ir.ui.view">
+        <field name="name">giga.dashboard.tag.list</field>
+        <field name="model">giga.dashboard.tag</field>
+        <field name="arch" type="xml">
+            <list string="Tags" editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+                <field name="dashboard_count" string="Dashboards"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_giga_dashboard_tag" model="ir.actions.act_window">
+        <field name="name">Dashboard Tags</field>
+        <field name="res_model">giga.dashboard.tag</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+</odoo>

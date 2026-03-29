@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+<data>
+
+    <!-- =====================================================================
+         SALES DASHBOARD TEMPLATE
+         ===================================================================== -->
+
+    <!-- Widgets -->
+    <!-- Dashboard Record -->
+    <record id="template_sales_dashboard" model="giga.dashboard">
+        <field name="name">Sales Dashboard</field>
+        <field name="is_template">True</field>
+        <field name="template_icon">fa-dollar</field>
+        <field name="description">Revenue, orders, and product performance at a glance.</field>
+        <field name="color">1</field>
+        <field name="layout_json">
+            [
+                {"widget_id": 1, "ref": "giga_dashboard_builder.widget_sales_total_revenue",   "x": 0, "y": 0, "w": 3, "h": 2},
+                {"widget_id": 2, "ref": "giga_dashboard_builder.widget_sales_order_count",     "x": 3, "y": 0, "w": 3, "h": 2},
+                {"widget_id": 3, "ref": "giga_dashboard_builder.widget_sales_avg_order",       "x": 6, "y": 0, "w": 3, "h": 2},
+                {"widget_id": 4, "ref": "giga_dashboard_builder.widget_sales_revenue_by_month","x": 0, "y": 2, "w": 7, "h": 4},
+                {"widget_id": 5, "ref": "giga_dashboard_builder.widget_sales_top_products",   "x": 7, "y": 2, "w": 5, "h": 4},
+                {"widget_id": 6, "ref": "giga_dashboard_builder.widget_sales_by_status",      "x": 0, "y": 6, "w": 4, "h": 3}
+            ]
+        </field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="share_type">company</field>
+    </record>
+
+    <record id="widget_sales_total_revenue" model="giga.dashboard.widget">
+        <field name="name">Total Revenue</field>
+        <field name="dashboard_id" ref="template_sales_dashboard"/>
+        <field name="widget_type">kpi_card</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="measure_field_id" search="[('model_id.model','=','sale.order'),('name','=','amount_total')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="domain">[("state","in",["sale","done"])]</field>
+        <field name="date_field_id" search="[('model_id.model','=','sale.order'),('name','=','date_order')]"/>
+        <field name="color_scheme">indigo</field>
+        <field name="icon">fa-dollar</field>
+        <field name="show_trend">True</field>
+        <field name="trend_period">month</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="widget_sales_order_count" model="giga.dashboard.widget">
+        <field name="name">Total Orders</field>
+        <field name="dashboard_id" ref="template_sales_dashboard"/>
+        <field name="widget_type">counter</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="measure_operation">count</field>
+        <field name="domain">[("state","in",["sale","done"])]</field>
+        <field name="date_field_id" search="[('model_id.model','=','sale.order'),('name','=','date_order')]"/>
+        <field name="color_scheme">cyan</field>
+        <field name="icon">fa-shopping-cart</field>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="widget_sales_avg_order" model="giga.dashboard.widget">
+        <field name="name">Avg Order Value</field>
+        <field name="dashboard_id" ref="template_sales_dashboard"/>
+        <field name="widget_type">kpi_card</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="measure_field_id" search="[('model_id.model','=','sale.order'),('name','=','amount_total')]"/>
+        <field name="measure_operation">avg</field>
+        <field name="domain">[("state","in",["sale","done"])]</field>
+        <field name="date_field_id" search="[('model_id.model','=','sale.order'),('name','=','date_order')]"/>
+        <field name="color_scheme">green</field>
+        <field name="icon">fa-bar-chart</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="widget_sales_revenue_by_month" model="giga.dashboard.widget">
+        <field name="name">Revenue by Month</field>
+        <field name="dashboard_id" ref="template_sales_dashboard"/>
+        <field name="widget_type">bar_chart</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="measure_field_id" search="[('model_id.model','=','sale.order'),('name','=','amount_total')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','sale.order'),('name','=','date_order')]"/>
+        <field name="date_field_id" search="[('model_id.model','=','sale.order'),('name','=','date_order')]"/>
+        <field name="domain">[("state","in",["sale","done"])]</field>
+        <field name="color_scheme">indigo</field>
+        <field name="limit">12</field>
+        <field name="sort_order">asc</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="widget_sales_top_products" model="giga.dashboard.widget">
+        <field name="name">Top 10 Products</field>
+        <field name="dashboard_id" ref="template_sales_dashboard"/>
+        <field name="widget_type">data_table</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="measure_field_id" search="[('model_id.model','=','sale.order.line'),('name','=','price_subtotal')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','sale.order.line'),('name','=','product_id')]"/>
+        <field name="domain">[("order_id.state","in",["sale","done"])]</field>
+        <field name="color_scheme">purple</field>
+        <field name="limit">10</field>
+        <field name="sort_order">desc</field>
+        <field name="sequence">5</field>
+    </record>
+
+    <record id="widget_sales_by_status" model="giga.dashboard.widget">
+        <field name="name">Orders by Status</field>
+        <field name="dashboard_id" ref="template_sales_dashboard"/>
+        <field name="widget_type">pie_chart</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="measure_operation">count</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','sale.order'),('name','=','state')]"/>
+        <field name="color_scheme">orange</field>
+        <field name="limit">10</field>
+        <field name="sequence">6</field>
+    </record>
+
+    <!-- Dashboard record -->
+    
+
+</data>
+</odoo>

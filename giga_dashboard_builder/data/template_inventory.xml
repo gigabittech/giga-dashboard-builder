@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+<data>
+
+    <!-- =====================================================================
+         INVENTORY OVERVIEW TEMPLATE
+         ===================================================================== -->
+
+    <!-- Dashboard Record -->
+    <record id="template_inventory_dashboard" model="giga.dashboard">
+        <field name="name">Inventory Overview</field>
+        <field name="is_template">True</field>
+        <field name="template_icon">fa-cubes</field>
+        <field name="description">Stock levels, movements, valuation, and category breakdown.</field>
+        <field name="color">3</field>
+        <field name="layout_json">[]</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="share_type">company</field>
+    </record>
+
+    <record id="widget_inv_total_products" model="giga.dashboard.widget">
+        <field name="name">Total Products</field>
+        <field name="dashboard_id" ref="template_inventory_dashboard"/>
+        <field name="widget_type">counter</field>
+        <field name="model_id" search="[('model','=','product.product')]"/>
+        <field name="measure_operation">count</field>
+        <field name="domain">[("active","=",True),("type","=","product")]</field>
+        <field name="color_scheme">green</field>
+        <field name="icon">fa-cube</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="widget_inv_stock_value" model="giga.dashboard.widget">
+        <field name="name">Stock Valuation</field>
+        <field name="dashboard_id" ref="template_inventory_dashboard"/>
+        <field name="widget_type">kpi_card</field>
+        <field name="model_id" search="[('model','=','stock.valuation.layer')]"/>
+        <field name="measure_field_id" search="[('model_id.model','=','stock.valuation.layer'),('name','=','value')]"/>
+        <field name="measure_operation">sum</field>
+        <field name="color_scheme">indigo</field>
+        <field name="icon">fa-dollar</field>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="widget_inv_by_category" model="giga.dashboard.widget">
+        <field name="name">Stock by Category</field>
+        <field name="dashboard_id" ref="template_inventory_dashboard"/>
+        <field name="widget_type">pie_chart</field>
+        <field name="model_id" search="[('model','=','product.product')]"/>
+        <field name="measure_operation">count</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','product.product'),('name','=','categ_id')]"/>
+        <field name="domain">[("active","=",True),("type","=","product")]</field>
+        <field name="color_scheme">orange</field>
+        <field name="limit">8</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="widget_inv_movements" model="giga.dashboard.widget">
+        <field name="name">Stock Movements Trend</field>
+        <field name="dashboard_id" ref="template_inventory_dashboard"/>
+        <field name="widget_type">line_chart</field>
+        <field name="model_id" search="[('model','=','stock.move.line')]"/>
+        <field name="measure_operation">count</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','stock.move.line'),('name','=','date')]"/>
+        <field name="date_field_id" search="[('model_id.model','=','stock.move.line'),('name','=','date')]"/>
+        <field name="domain">[("state","=","done")]</field>
+        <field name="color_scheme">cyan</field>
+        <field name="limit">12</field>
+        <field name="sort_order">asc</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="widget_inv_low_stock" model="giga.dashboard.widget">
+        <field name="name">Products (Low Stock Risk)</field>
+        <field name="dashboard_id" ref="template_inventory_dashboard"/>
+        <field name="widget_type">data_table</field>
+        <field name="model_id" search="[('model','=','product.product')]"/>
+        <field name="measure_operation">count</field>
+        <field name="domain">[("active","=",True),("type","=","product")]</field>
+        <field name="color_scheme">red</field>
+        <field name="limit">10</field>
+        <field name="sequence">5</field>
+    </record>
+
+    <record id="widget_inv_internal_transfers" model="giga.dashboard.widget">
+        <field name="name">Internal Transfers</field>
+        <field name="dashboard_id" ref="template_inventory_dashboard"/>
+        <field name="widget_type">counter</field>
+        <field name="model_id" search="[('model','=','stock.picking')]"/>
+        <field name="measure_operation">count</field>
+        <field name="domain">[("picking_type_code","=","internal"),("state","=","assigned")]</field>
+        <field name="color_scheme">amber</field>
+        <field name="icon">fa-truck</field>
+        <field name="sequence">6</field>
+    </record>
+
+    
+
+</data>
+</odoo>

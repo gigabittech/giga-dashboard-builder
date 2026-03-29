@@ -1,0 +1,527 @@
+/* ==========================================================================
+   GIGA DASHBOARD BUILDER — Design System & Main Layout
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand */
+  --giga-primary:        #4F46E5;
+  --giga-primary-light:  #818CF8;
+  --giga-primary-dark:   #3730A3;
+  --giga-accent:         #06B6D4;
+  --giga-accent-light:   #67E8F9;
+  --giga-success:        #10B981;
+  --giga-warning:        #F59E0B;
+  --giga-danger:         #EF4444;
+
+  /* Surfaces */
+  --giga-bg:             #F1F5F9;
+  --giga-surface:        #FFFFFF;
+  --giga-surface-2:      #F8FAFC;
+  --giga-surface-3:      #EFF6FF;
+  --giga-border:         #E2E8F0;
+  --giga-border-focus:   #A5B4FC;
+
+  /* Text */
+  --giga-text-primary:   #0F172A;
+  --giga-text-secondary: #475569;
+  --giga-text-muted:     #94A3B8;
+  --giga-text-inverse:   #F8FAFC;
+
+  /* Chart Palette */
+  --chart-1: #4F46E5; --chart-2: #06B6D4; --chart-3: #10B981;
+  --chart-4: #F59E0B; --chart-5: #EF4444; --chart-6: #8B5CF6;
+  --chart-7: #F97316; --chart-8: #EC4899;
+
+  /* Spacing */
+  --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;
+  --sp-4: 16px;  --sp-5: 20px;  --sp-6: 24px;
+  --sp-8: 32px;  --sp-10: 40px; --sp-12: 48px;
+
+  /* Radii */
+  --r-sm:  6px;
+  --r-md:  12px;
+  --r-lg:  16px;
+  --r-xl:  24px;
+  --r-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.10), 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.12), 0 10px 10px rgba(0,0,0,0.04);
+  --shadow-glow: 0 0 0 3px rgba(79,70,229,0.15);
+
+  /* Transitions */
+  --t-fast:   150ms ease;
+  --t-base:   250ms ease;
+  --t-slow:   400ms ease;
+  --t-spring: 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --------------------------------------------------------------------------
+   Canvas Root
+   -------------------------------------------------------------------------- */
+.giga-dashboard-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100vh;
+  background: var(--giga-bg);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--giga-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Toolbar
+   -------------------------------------------------------------------------- */
+.giga-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-6);
+  background: var(--giga-surface);
+  border-bottom: 1px solid var(--giga-border);
+  box-shadow: var(--shadow-xs);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 60px;
+}
+
+.giga-toolbar__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--giga-text-primary);
+  letter-spacing: -0.01em;
+  flex: 0 0 auto;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  padding: var(--sp-1) var(--sp-2);
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+.giga-toolbar__title:hover,
+.giga-toolbar__title:focus {
+  border-color: var(--giga-border-focus);
+  background: var(--giga-surface-2);
+  outline: none;
+}
+
+.giga-toolbar__spacer { flex: 1; }
+
+.giga-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.giga-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all var(--t-fast);
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.giga-btn:focus-visible {
+  outline: 2px solid var(--giga-primary);
+  outline-offset: 2px;
+}
+
+.giga-btn--primary {
+  background: var(--giga-primary);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.giga-btn--primary:hover {
+  background: var(--giga-primary-dark);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.giga-btn--primary:active { transform: translateY(0); box-shadow: var(--shadow-xs); }
+
+.giga-btn--secondary {
+  background: var(--giga-surface);
+  color: var(--giga-text-secondary);
+  border: 1px solid var(--giga-border);
+  box-shadow: var(--shadow-xs);
+}
+.giga-btn--secondary:hover {
+  background: var(--giga-surface-2);
+  color: var(--giga-text-primary);
+  border-color: var(--giga-border-focus);
+}
+
+.giga-btn--ghost {
+  background: transparent;
+  color: var(--giga-text-secondary);
+}
+.giga-btn--ghost:hover {
+  background: var(--giga-surface-2);
+  color: var(--giga-text-primary);
+}
+
+.giga-btn--danger { background: var(--giga-danger); color: #fff; }
+.giga-btn--danger:hover { background: #DC2626; }
+
+.giga-btn--icon-only {
+  padding: var(--sp-2);
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+}
+
+.giga-btn--sm { padding: var(--sp-1) var(--sp-3); font-size: 0.8125rem; }
+.giga-btn--lg { padding: var(--sp-3) var(--sp-6); font-size: 1rem; }
+
+/* --------------------------------------------------------------------------
+   Dashboard Canvas / Grid Area
+   -------------------------------------------------------------------------- */
+.giga-canvas {
+  flex: 1;
+  padding: var(--sp-6);
+  overflow-y: auto;
+  position: relative;
+}
+
+.giga-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  position: relative;
+  min-height: 400px;
+}
+
+/* Edit mode visual cues */
+.giga-grid--edit-mode {
+  background-image:
+    linear-gradient(to right, rgba(79,70,229,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79,70,229,0.04) 1px, transparent 1px);
+  background-size: calc((100% - 11 * 16px) / 12 + 16px) 96px;
+  border-radius: var(--r-md);
+  padding: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Widget Cell
+   -------------------------------------------------------------------------- */
+.giga-widget {
+  background: var(--giga-surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--giga-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow var(--t-base), transform var(--t-base), border-color var(--t-fast);
+  min-height: 120px;
+}
+
+.giga-widget:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.giga-widget--dragging {
+  opacity: 0.55;
+  transform: scale(0.98);
+  box-shadow: var(--shadow-xl);
+  z-index: 200;
+  cursor: grabbing !important;
+}
+
+.giga-widget--drag-ghost {
+  border: 2px dashed var(--giga-primary);
+  background: var(--giga-surface-3);
+  opacity: 0.6;
+}
+
+.giga-widget--edit-mode:hover {
+  border-color: var(--giga-primary-light);
+  box-shadow: var(--shadow-glow), var(--shadow-md);
+  cursor: grab;
+}
+
+/* Widget header */
+.giga-widget__header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--giga-border);
+  background: var(--giga-surface-2);
+  min-height: 44px;
+}
+
+.giga-widget__title {
+  flex: 1;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--giga-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.giga-widget__actions {
+  display: flex;
+  gap: var(--sp-1);
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+.giga-widget:hover .giga-widget__actions { opacity: 1; }
+
+.giga-widget__action-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: transparent;
+  color: var(--giga-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: all var(--t-fast);
+}
+.giga-widget__action-btn:hover {
+  background: var(--giga-border);
+  color: var(--giga-text-primary);
+}
+.giga-widget__action-btn--danger:hover {
+  background: #FEE2E2;
+  color: var(--giga-danger);
+}
+
+/* Widget body */
+.giga-widget__body {
+  flex: 1;
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Notes badge */
+.giga-widget__notes {
+  font-size: 0.7rem;
+  color: var(--giga-text-muted);
+  font-style: italic;
+  padding: var(--sp-1) var(--sp-4);
+  border-top: 1px solid var(--giga-border);
+}
+
+/* Resize handle */
+.giga-widget__resize {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  cursor: nw-resize;
+  display: none;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 3px;
+}
+.giga-grid--edit-mode .giga-widget__resize { display: flex; }
+.giga-widget__resize::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--giga-primary-light);
+  border-bottom: 2px solid var(--giga-primary-light);
+  border-radius: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Add Widget Card
+   -------------------------------------------------------------------------- */
+.giga-add-widget-card {
+  border: 2px dashed var(--giga-border);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  cursor: pointer;
+  transition: all var(--t-base);
+  min-height: 120px;
+  color: var(--giga-text-muted);
+  background: transparent;
+  grid-column: span 3;
+}
+.giga-add-widget-card:hover {
+  border-color: var(--giga-primary);
+  color: var(--giga-primary);
+  background: var(--giga-surface-3);
+  transform: translateY(-2px);
+}
+.giga-add-widget-card i { font-size: 1.5rem; }
+.giga-add-widget-card span { font-size: 0.875rem; font-weight: 500; }
+
+/* --------------------------------------------------------------------------
+   Empty State
+   -------------------------------------------------------------------------- */
+.giga-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--sp-12) var(--sp-6);
+  gap: var(--sp-4);
+  width: 100%;
+  grid-column: 1 / -1;
+}
+.giga-empty-state__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-full);
+  background: var(--giga-surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  color: var(--giga-primary);
+  margin-bottom: var(--sp-2);
+}
+.giga-empty-state__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--giga-text-primary);
+}
+.giga-empty-state__subtitle {
+  font-size: 0.9375rem;
+  color: var(--giga-text-secondary);
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Widget Loading / Error States
+   -------------------------------------------------------------------------- */
+.giga-widget-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  gap: var(--sp-3);
+  color: var(--giga-text-muted);
+  font-size: 0.875rem;
+  padding: var(--sp-4);
+}
+.giga-widget-state--error { color: var(--giga-danger); }
+.giga-widget-state--access { color: var(--giga-warning); }
+
+/* --------------------------------------------------------------------------
+   Fullscreen Mode
+   -------------------------------------------------------------------------- */
+.giga-fullscreen-mode .o_main_navbar,
+.giga-fullscreen-mode .o_sidebar,
+.giga-fullscreen-mode .o_control_panel,
+.giga-fullscreen-mode .o_statusbar,
+.giga-fullscreen-mode .breadcrumb {
+  display: none !important;
+}
+.giga-fullscreen-mode .giga-dashboard-app {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+.giga-fullscreen-toolbar {
+  background: rgba(15,23,42,0.95);
+  backdrop-filter: blur(8px);
+  color: white;
+}
+.giga-fullscreen-toolbar .giga-toolbar__title { color: white; }
+
+/* --------------------------------------------------------------------------
+   Toast Notifications
+   -------------------------------------------------------------------------- */
+.giga-toast-container {
+  position: fixed;
+  bottom: var(--sp-6);
+  right: var(--sp-6);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  pointer-events: none;
+}
+.giga-toast {
+  background: var(--giga-text-primary);
+  color: white;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-xl);
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  animation: giga-toast-in var(--t-spring) forwards;
+  max-width: 320px;
+}
+.giga-toast--success { border-left: 3px solid var(--giga-success); }
+.giga-toast--error   { border-left: 3px solid var(--giga-danger); }
+.giga-toast--info    { border-left: 3px solid var(--giga-primary); }
+
+/* --------------------------------------------------------------------------
+   Template Badge on Kanban Cards
+   -------------------------------------------------------------------------- */
+.giga-dashboard-kanban .giga-dashboard-card {
+  border-radius: var(--r-lg);
+  transition: all var(--t-base);
+}
+.giga-dashboard-kanban .giga-dashboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.giga-dashboard-card-meta {
+  font-size: 0.8125rem;
+  color: var(--giga-text-muted);
+  margin-top: var(--sp-2);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .giga-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .giga-add-widget-card { grid-column: span 2; }
+}
+
+@media (max-width: 768px) {
+  .giga-grid {
+    grid-template-columns: 1fr;
+  }
+  .giga-canvas { padding: var(--sp-3); }
+  .giga-toolbar { padding: var(--sp-2) var(--sp-3); }
+  .giga-add-widget-card { grid-column: span 1; }
+  .giga-widget__actions { opacity: 1; } /* Always show on mobile */
+}

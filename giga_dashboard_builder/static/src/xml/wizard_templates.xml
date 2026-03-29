@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <!-- =====================================================================
+         Widget Wizard — Modal Shell
+         ===================================================================== -->
+    <t t-name="giga_dashboard.WidgetWizard">
+        <div class="giga-wizard-overlay" t-on-click.self="props.onClose">
+            <div class="giga-wizard">
+
+                <!-- Header -->
+                <div class="giga-wizard__header">
+                    <div>
+                        <div class="giga-wizard__title">
+                            <t t-if="state.step < 6">Add Widget</t>
+                            <t t-else="">Widget Added!</t>
+                        </div>
+                        <div class="giga-wizard__subtitle">
+                            <t t-if="state.step === 1">Choose a chart type to get started</t>
+                            <t t-elif="state.step === 2">Select the data source for your widget</t>
+                            <t t-elif="state.step === 3">Configure grouping and date filter</t>
+                            <t t-elif="state.step === 4">Customize appearance</t>
+                            <t t-elif="state.step === 5">Preview your widget with live data</t>
+                            <t t-else="">Your widget has been added to the dashboard</t>
+                        </div>
+                    </div>
+                    <button class="giga-wizard__close" t-on-click="props.onClose" aria-label="Close">
+                        <i class="fa fa-times"/>
+                    </button>
+                </div>
+
+                <!-- Step Indicators -->
+                <div class="giga-wizard__steps" t-if="state.step < 6">
+                    <t t-foreach="stepDefs" t-as="step" t-key="step.num">
+                        <div t-attf-class="giga-wizard__step #{stepState(step.num)}">
+                            <div class="giga-wizard__step-num">
+                                <t t-if="stepState(step.num) === 'done'">
+                                    <i class="fa fa-check"/>
+                                </t>
+                                <t t-else=""><t t-esc="step.num"/></t>
+                            </div>
+                            <span class="giga-wizard__step-label" t-esc="step.label"/>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Body (step content) -->
+                <div class="giga-wizard__body">
+
+                    <!-- Validation Error -->
+                    <t t-if="state.validationError">
+                        <div class="giga-wizard-error">
+                            <i class="fa fa-exclamation-circle"/>
+                            <span t-esc="state.validationError"/>
+                        </div>
+                    </t>
+
+                    <!-- STEP 1: Widget Type -->
+                    <t t-if="state.step === 1">
+                        <div class="giga-widget-type-grid">
+                            <t t-foreach="widgetTypes" t-as="wt" t-key="wt.key">
+                                <div t-attf-class="giga-widget-type-card #{state.selectedType === wt.key ? 'selected' : ''}"
+                                    t-on-click="() => selectType(wt.key)">
+                                    <div class="giga-widget-type-card__icon">
+                                        <i t-attf-class="fa #{wt.icon}"/>
+                                    </div>
+                                    <div class="giga-widget-type-card__name" t-esc="wt.name"/>
+                                    <div class="giga-widget-type-card__desc" t-esc="wt.desc"/>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+
+                    <!-- STEP 2: Data Source -->
+                    <t t-elif="state.step === 2">
+                        <div class="giga-wizard-field">
+                            <label>Data Model</label>
+                            <div class="giga-wizard-search">
+                                <i class="fa fa-search search-icon"/>
+                                <input class="giga-wizard-input"
+                                    type="text"
+                                    placeholder="Search Odoo models…"
+                                    t-model="state.modelSearch"
+                                    t-on-input="onModelSearch"/>
+                            </div>
+                            <div t-if="state.modelsLoading" style="text-align:center;padding:16px;">
+                                <div class="giga-spinner"/>
+                            </div>
+                            <div t-else=""
+                                style="max-height:180px;overflow-y:auto;border:1px solid var(--giga-border);border-radius:var(--r-sm);">
+                                <t t-foreach="state.models" t-as="model" t-key="model.id">
+                                    <div t-attf-class="giga-btn giga-btn--ghost"
+                                        style="width:100%;justify-content:flex-start;border-radius:0;padding:8px 12px;"
+                                        t-att-class="{'giga-btn--primary': state.selectedModel and state.selectedModel.id === model.id}"
+                                        t-on-click="() => selectModel(model)">
+                                        <span style="font-weight:600;" t-esc="model.name"/>
+                                        <span style="margin-left:8px;font-size:0.75rem;opacity:0.6;" t-esc="model.model"/>
+                                    </div>
+                                </t>
+                                <div t-if="!state.modelsLoading and state.models.length === 0"
+                                    style="padding:16px;text-align:center;color:var(--giga-text-muted);">
+                                    No models found
+                                </div>
+                            </div>
+                        </div>
+
+                        <t t-if="state.selectedModel and state.selectedType !== 'counter'">
+                            <div class="giga-wizard-field">
+                                <label>Measure Field</label>
+                                <div t-if="state.measureFieldsLoading">
+                                    <div class="giga-spinner giga-spinner--sm"/>
+                                </div>
+                                <select class="giga-wizard-select" t-else=""
+                                    t-model="state.selectedMeasureField">
+                                    <option value="">Count of records</option>
+                                    <t t-foreach="state.measureFields" t-as="f" t-key="f.id">
+                                        <option t-att-value="f" t-esc="f.label"/>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <div class="giga-wizard-field">
+                                <label>Aggregation</label>
+                                <div class="giga-radio-group">
+                                    <t t-foreach="operations" t-as="op" t-key="op.key">
+                                        <div class="giga-radio-pill">
+                                            <input type="radio"
+                                                t-att-id="'op_' + op.key"
+                                                t-att-value="op.key"
+                                                name="operation"
+                                                t-model="state.selectedOperation"/>
+                                            <label t-att-for="'op_' + op.key" t-esc="op.label"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+
+                    <!-- STEP 3: Group and Filter -->
+                    <t t-elif="state.step === 3">
+                        <div class="giga-wizard-field">
+                            <label>Group By</label>
+                            <select class="giga-wizard-select" t-model="state.selectedGroupby">
+                                <option value="">None (single value)</option>
+                                <t t-foreach="state.groupbyFields" t-as="f" t-key="f.id">
+                                    <option t-att-value="f" t-esc="f.label"/>
+                                </t>
+                            </select>
+                        </div>
+
+                        <div class="giga-wizard-field">
+                            <label>Date Field <span style="font-weight:400;color:var(--giga-text-muted);">(used by global date filter)</span></label>
+                            <select class="giga-wizard-select" t-model="state.selectedDateField">
+                                <option value="">No date filter</option>
+                                <t t-foreach="state.dateFields" t-as="f" t-key="f.id">
+                                    <option t-att-value="f" t-esc="f.label"/>
+                                </t>
+                            </select>
+                        </div>
+
+                        <div class="giga-wizard-field">
+                            <label>Domain Filter <span style="font-weight:400;color:var(--giga-text-muted);">(optional)</span></label>
+                            <input class="giga-wizard-input"
+                                type="text"
+                                placeholder='e.g. [("state", "=", "sale")]'
+                                t-model="state.domainStr"/>
+                            <span class="giga-wizard-field__hint">Odoo domain syntax to pre-filter records</span>
+                        </div>
+                    </t>
+
+                    <!-- STEP 4: Customize -->
+                    <t t-elif="state.step === 4">
+                        <div class="giga-wizard-field">
+                            <label>Widget Title</label>
+                            <input class="giga-wizard-input"
+                                type="text"
+                                placeholder="Enter a name for this widget"
+                                t-model="state.title"/>
+                        </div>
+
+                        <div class="giga-wizard-field">
+                            <label>Color Scheme</label>
+                            <div class="giga-color-picker">
+                                <t t-foreach="colorSchemes" t-as="cs" t-key="cs.key">
+                                    <div t-attf-class="giga-color-swatch giga-color-swatch--#{cs.key} #{state.colorScheme === cs.key ? 'active' : ''}"
+                                        t-att-title="cs.label"
+                                        t-on-click="() => state.colorScheme = cs.key"/>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="giga-wizard-field">
+                            <label>Icon</label>
+                            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                                <t t-foreach="iconOptions" t-as="ic" t-key="ic">
+                                    <div t-attf-class="giga-btn #{state.selectedIcon === ic ? 'giga-btn--primary' : 'giga-btn--secondary'} giga-btn--icon-only"
+                                        t-on-click="() => state.selectedIcon = ic">
+                                        <i t-attf-class="fa #{ic}"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div class="giga-wizard-field">
+                                <label>Limit</label>
+                                <input class="giga-wizard-input" type="number"
+                                    min="1" max="100" t-model.number="state.limit"/>
+                            </div>
+                            <div class="giga-wizard-field">
+                                <label>Sort</label>
+                                <select class="giga-wizard-select" t-model="state.sortOrder">
+                                    <t t-foreach="sortOptions" t-as="so" t-key="so.key">
+                                        <option t-att-value="so.key" t-esc="so.label"/>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+
+                        <t t-if="state.selectedType === 'kpi_card'">
+                            <div class="giga-wizard-field">
+                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                                    <input type="checkbox" t-model="state.showTrend"/>
+                                    Show trend vs prior period
+                                </label>
+                            </div>
+                        </t>
+                    </t>
+
+                    <!-- STEP 5: Preview -->
+                    <t t-elif="state.step === 5">
+                        <div class="giga-wizard-preview">
+                            <div class="giga-wizard-preview__label">Live Preview</div>
+                            <t t-if="state.previewLoading">
+                                <div class="giga-widget-state" style="flex:1;">
+                                    <div class="giga-spinner"/>
+                                    <span>Loading preview…</span>
+                                </div>
+                            </t>
+                            <t t-elif="state.previewError">
+                                <div class="giga-widget-state giga-widget-state--error" style="flex:1;">
+                                    <i class="fa fa-exclamation-triangle"/>
+                                    <span t-esc="state.previewError"/>
+                                </div>
+                            </t>
+                            <t t-elif="state.previewData">
+                                <div style="flex:1;min-height:200px;display:flex;align-items:center;justify-content:center;">
+                                    <span style="color:var(--giga-text-muted);">Preview ready — widget will appear on dashboard</span>
+                                </div>
+                            </t>
+                        </div>
+                        <button class="giga-btn giga-btn--secondary" t-on-click="refreshPreview">
+                            <i class="fa fa-refresh"/> Refresh Preview
+                        </button>
+                    </t>
+
+                    <!-- STEP 6: Done -->
+                    <t t-elif="state.step === 6">
+                        <div class="giga-empty-state" style="padding:24px 16px;">
+                            <div class="giga-empty-state__icon" style="background:#ECFDF5;color:#10B981;">
+                                <i class="fa fa-check-circle"/>
+                            </div>
+                            <div class="giga-empty-state__title">Widget Added!</div>
+                            <div class="giga-empty-state__subtitle">
+                                Your widget is now on the dashboard.
+                            </div>
+                            <div style="display:flex;gap:12px;">
+                                <button class="giga-btn giga-btn--secondary" t-on-click="addAnother">
+                                    <i class="fa fa-plus"/> Add Another
+                                </button>
+                                <button class="giga-btn giga-btn--primary" t-on-click="props.onClose">
+                                    Done
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+
+                </div>
+
+                <!-- Footer Navigation -->
+                <t t-if="state.step < 6">
+                    <div class="giga-wizard__footer">
+                        <button class="giga-btn giga-btn--ghost"
+                            t-on-click="prev"
+                            t-att-disabled="state.step === 1">
+                            ← Back
+                        </button>
+                        <span style="font-size:0.8125rem;color:var(--giga-text-muted);">
+                            Step <t t-esc="state.step"/> of <t t-esc="state.totalSteps"/>
+                        </span>
+                        <button class="giga-btn giga-btn--primary"
+                            t-on-click="next"
+                            t-att-disabled="!canGoNext or state.saving">
+                            <t t-if="state.saving">
+                                <div class="giga-spinner giga-spinner--sm"/> Saving…
+                            </t>
+                            <t t-else=""><t t-esc="nextLabel"/></t>
+                        </button>
+                    </div>
+                </t>
+
+            </div>
+        </div>
+    </t>
+
+</templates>

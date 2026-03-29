@@ -1,0 +1,149 @@
+/* ==========================================================================
+   GIGA DASHBOARD — Animations & Micro-interactions
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+
+@keyframes giga-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes giga-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes giga-slide-up {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes giga-slide-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes giga-scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes giga-progress {
+  0%   { transform: scaleX(0); transform-origin: left; }
+  50%  { transform: scaleX(1); transform-origin: left; }
+  51%  { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+@keyframes giga-toast-in {
+  from { opacity: 0; transform: translateX(100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes giga-toast-out {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(100%); }
+}
+
+@keyframes giga-counter-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes giga-pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(79,70,229,0.3); }
+  70%  { box-shadow: 0 0 0 8px rgba(79,70,229,0); }
+  100% { box-shadow: 0 0 0 0 rgba(79,70,229,0); }
+}
+
+@keyframes giga-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes giga-bounce-in {
+  0%   { transform: scale(0.3); opacity: 0; }
+  50%  { transform: scale(1.05); }
+  70%  { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   Widget Card Entrance (staggered)
+   -------------------------------------------------------------------------- */
+.giga-widget {
+  animation: giga-slide-up var(--t-spring) both;
+}
+
+/* Stagger delay for up to 20 widgets */
+.giga-widget:nth-child(1)  { animation-delay: 0ms; }
+.giga-widget:nth-child(2)  { animation-delay: 40ms; }
+.giga-widget:nth-child(3)  { animation-delay: 80ms; }
+.giga-widget:nth-child(4)  { animation-delay: 120ms; }
+.giga-widget:nth-child(5)  { animation-delay: 160ms; }
+.giga-widget:nth-child(6)  { animation-delay: 200ms; }
+.giga-widget:nth-child(7)  { animation-delay: 240ms; }
+.giga-widget:nth-child(8)  { animation-delay: 280ms; }
+.giga-widget:nth-child(n+9) { animation-delay: 320ms; }
+
+/* --------------------------------------------------------------------------
+   Counter Value Entrance
+   -------------------------------------------------------------------------- */
+.giga-counter__value {
+  animation: giga-counter-up var(--t-slow) var(--t-base) both;
+}
+
+/* --------------------------------------------------------------------------
+   Spinner
+   -------------------------------------------------------------------------- */
+.giga-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--giga-border);
+  border-top-color: var(--giga-primary);
+  border-radius: 50%;
+  animation: giga-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+.giga-spinner--sm { width: 16px; height: 16px; border-width: 2px; }
+.giga-spinner--lg { width: 36px; height: 36px; border-width: 3px; }
+
+/* --------------------------------------------------------------------------
+   Trend Arrow
+   -------------------------------------------------------------------------- */
+.giga-trend-arrow {
+  display: inline-block;
+  transition: transform var(--t-base);
+}
+.giga-trend-arrow--up   { color: var(--giga-success); }
+.giga-trend-arrow--down { color: var(--giga-danger); transform: rotate(180deg); }
+
+/* --------------------------------------------------------------------------
+   Edit Mode Toggle Pulse
+   -------------------------------------------------------------------------- */
+.giga-btn--edit-active {
+  animation: giga-pulse-ring 2s ease-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Drag placeholder ghost
+   -------------------------------------------------------------------------- */
+.giga-grid-ghost {
+  background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+  border: 2px dashed var(--giga-primary-light);
+  border-radius: var(--r-lg);
+  animation: giga-fade-in 0.15s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Reduce Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <!-- =====================================================================
+         Widget Cell — outer shell (header + body router + resize handle)
+         ===================================================================== -->
+    <t t-name="giga_dashboard.WidgetCell">
+        <div class="giga-widget"
+            t-att-class="{'giga-widget--edit-mode': isEditMode, 'giga-widget--refreshing': isLoading}"
+            t-att-data-widget-id="props.widget.id">
+
+            <!-- Header -->
+            <div class="giga-widget__header">
+                <i t-attf-class="fa #{widgetIcon}" style="color:var(--giga-primary);font-size:0.9rem;flex-shrink:0;"/>
+                <span class="giga-widget__title" t-esc="props.widget.name"/>
+                <span class="giga-widget__updated" t-esc="updatedLabel"/>
+
+                <!-- Widget actions (visible on hover) -->
+                <div class="giga-widget__actions">
+                    <!-- Notes -->
+                    <t t-if="props.widget.notes">
+                        <button class="giga-widget__action-btn" t-on-click="toggleNotes"
+                            title="Toggle notes">
+                            <i class="fa fa-sticky-note-o"/>
+                        </button>
+                    </t>
+                    <!-- Refresh -->
+                    <button class="giga-widget__action-btn" t-on-click="onRefresh"
+                        title="Refresh widget">
+                        <i class="fa fa-refresh"/>
+                    </button>
+                    <!-- Duplicate (edit mode only) -->
+                    <t t-if="props.isEditMode">
+                        <button class="giga-widget__action-btn" t-on-click="onDuplicate"
+                            title="Duplicate widget">
+                            <i class="fa fa-copy"/>
+                        </button>
+                        <!-- Delete -->
+                        <button class="giga-widget__action-btn giga-widget__action-btn--danger"
+                            t-on-click="onDelete" title="Remove widget">
+                            <i class="fa fa-trash-o"/>
+                        </button>
+                    </t>
+                </div>
+            </div>
+
+            <!-- Widget Body -->
+            <div class="giga-widget__body">
+
+                <!-- Loading Skeleton -->
+                <t t-if="isLoading">
+                    <div style="display:flex;flex-direction:column;gap:8px;padding:8px;height:100%;">
+                        <div class="giga-skeleton giga-skeleton-value"/>
+                        <div class="giga-skeleton giga-skeleton-chart"/>
+                    </div>
+                </t>
+
+                <!-- Access Denied -->
+                <t t-elif="hasError and errorType === 'access'">
+                    <div class="giga-widget-state giga-widget-state--access">
+                        <i class="fa fa-lock fa-lg"/>
+                        <strong>Access Denied</strong>
+                        <span t-esc="props.dataState.error"/>
+                    </div>
+                </t>
+
+                <!-- Error -->
+                <t t-elif="hasError">
+                    <div class="giga-widget-state giga-widget-state--error">
+                        <i class="fa fa-exclamation-triangle fa-lg"/>
+                        <strong>Query Error</strong>
+                        <span style="font-size:0.8rem;" t-esc="props.dataState.error"/>
+                        <button class="giga-btn giga-btn--secondary giga-btn--sm"
+                            t-on-click="onRefresh">
+                            <i class="fa fa-refresh"/> Retry
+                        </button>
+                    </div>
+                </t>
+
+                <!-- No Data -->
+                <t t-elif="hasData and props.dataState.data.labels and props.dataState.data.labels.length === 0">
+                    <div class="giga-widget-state">
+                        <i class="fa fa-inbox fa-lg"/>
+                        <span>No data for this period</span>
+                    </div>
+                </t>
+
+                <!-- Chart Widgets -->
+                <t t-elif="isChart and hasData">
+                    <GigaChartWidget
+                        widgetId="props.widget.id"
+                        widgetType="props.widget.widget_type"
+                        data="props.dataState.data"
+                        loading="isLoading"
+                        error="props.dataState.error"
+                        colorScheme="props.widget.color_scheme"
+                        name="props.widget.name"
+                    />
+                </t>
+
+                <!-- Counter -->
+                <t t-elif="isCounter and hasData">
+                    <GigaCounterWidget
+                        data="props.dataState.data"
+                        colorScheme="props.widget.color_scheme"
+                    />
+                </t>
+
+                <!-- KPI Card -->
+                <t t-elif="isKpi and hasData">
+                    <GigaKpiCardWidget
+                        data="props.dataState.data"
+                        colorScheme="props.widget.color_scheme"
+                    />
+                </t>
+
+                <!-- Data Table -->
+                <t t-elif="isTable and hasData">
+                    <GigaDataTableWidget
+                        data="props.dataState.data"
+                        widgetId="props.widget.id"
+                    />
+                </t>
+
+            </div>
+
+            <!-- Notes Footer -->
+            <t t-if="state.showNotes and props.widget.notes">
+                <div class="giga-widget__notes">
+                    <i class="fa fa-sticky-note-o"/> <t t-esc="props.widget.notes"/>
+                </div>
+            </t>
+
+            <!-- Resize Handle (edit mode) -->
+            <div class="giga-widget__resize" title="Resize"/>
+        </div>
+    </t>
+
+    <!-- =====================================================================
+         Counter Widget Template
+         ===================================================================== -->
+    <t t-name="giga_dashboard.CounterWidget">
+        <div t-attf-class="giga-counter giga-counter--#{scheme}">
+            <div class="giga-counter__icon">
+                <i t-attf-class="fa #{icon}"/>
+            </div>
+            <div class="giga-counter__value" t-ref="valueEl">
+                <t t-esc="props.data ? props.data.formatted : '0'"/>
+            </div>
+            <div class="giga-counter__label" t-esc="props.data ? props.data.label : ''"/>
+        </div>
+    </t>
+
+    <!-- =====================================================================
+         KPI Card Widget Template
+         ===================================================================== -->
+    <t t-name="giga_dashboard.KpiCardWidget">
+        <div t-attf-class="giga-kpi giga-kpi--#{scheme} #{thresholdClass}">
+            <div class="giga-kpi__top">
+                <div class="giga-kpi__icon">
+                    <i t-attf-class="fa #{icon}"/>
+                </div>
+                <t t-if="trendPct !== null">
+                    <span t-attf-class="giga-kpi__trend giga-kpi__trend--#{trendDir}">
+                        <i t-attf-class="fa fa-long-arrow-up giga-trend-arrow giga-trend-arrow--#{trendDir}"/>
+                        <t t-esc="Math.abs(trendPct)"/>%
+                    </span>
+                </t>
+            </div>
+            <div class="giga-kpi__value" t-ref="valueEl" t-esc="formatted"/>
+            <div class="giga-kpi__label" t-esc="label"/>
+        </div>
+    </t>
+
+    <!-- =====================================================================
+         Chart Widget Template
+         ===================================================================== -->
+    <t t-name="giga_dashboard.ChartWidget">
+        <div class="giga-chart-container">
+            <canvas t-ref="chartCanvas"/>
+        </div>
+    </t>
+
+    <!-- =====================================================================
+         Data Table Widget Template
+         ===================================================================== -->
+    <t t-name="giga_dashboard.DataTableWidget">
+        <div style="display:flex;flex-direction:column;height:100%;">
+            <div class="giga-table-container">
+                <table class="giga-data-table">
+                    <thead>
+                        <tr>
+                            <t t-foreach="columns" t-as="col" t-key="col.key">
+                                <th t-att-class="state.sortCol === col.key ? 'sorted' : ''"
+                                    t-on-click="() => sortBy(col.key)">
+                                    <t t-esc="col.label"/>
+                                    <i t-attf-class="fa #{sortIcon(col.key)} sort-icon"/>
+                                </th>
+                            </t>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-if="rows.length === 0">
+                            <tr>
+                                <td t-att-colspan="columns.length"
+                                    style="text-align:center;color:var(--giga-text-muted);padding:24px;">
+                                    No records found
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-foreach="rows" t-as="row" t-key="row_index">
+                            <tr>
+                                <t t-foreach="columns" t-as="col" t-key="col.key">
+                                    <td t-esc="formatCell(row[col.key], col.type)"/>
+                                </t>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Pagination + CSV -->
+            <div class="giga-table__pagination" t-if="totalRows > state.perPage">
+                <span t-esc="pageLabel"/>
+                <div style="display:flex;gap:4px;">
+                    <button class="giga-btn giga-btn--ghost giga-btn--sm"
+                        t-on-click="prevPage" t-att-disabled="state.page === 0">
+                        <i class="fa fa-chevron-left"/>
+                    </button>
+                    <button class="giga-btn giga-btn--ghost giga-btn--sm"
+                        t-on-click="nextPage" t-att-disabled="state.page >= pageCount - 1">
+                        <i class="fa fa-chevron-right"/>
+                    </button>
+                </div>
+                <button class="giga-table__csv-btn" t-on-click="exportCSV">
+                    <i class="fa fa-download"/> CSV
+                </button>
+            </div>
+        </div>
+    </t>
+
+</templates>

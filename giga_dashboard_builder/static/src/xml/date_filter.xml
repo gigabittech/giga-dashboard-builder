@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <!-- date_filter template lives in dashboard_canvas.xml -->
+    <!-- This file reserved for future date filter sub-components -->
+</templates>

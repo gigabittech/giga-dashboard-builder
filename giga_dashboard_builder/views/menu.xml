@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_giga_dashboard_root"
+        name="Giga Dashboards"
+        sequence="5"
+        groups="giga_dashboard_builder.group_giga_dashboard_user"
+    />
+
+    <menuitem
+        id="menu_giga_dashboard_my"
+        name="My Dashboards"
+        parent="menu_giga_dashboard_root"
+        action="action_giga_dashboard_list"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_giga_dashboard_templates"
+        name="Templates"
+        parent="menu_giga_dashboard_root"
+        action="action_giga_dashboard_templates"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_giga_dashboard_config"
+        name="Configuration"
+        parent="menu_giga_dashboard_root"
+        sequence="100"
+        groups="giga_dashboard_builder.group_giga_dashboard_manager"
+    />
+
+    <menuitem
+        id="menu_giga_dashboard_tags"
+        name="Tags"
+        parent="menu_giga_dashboard_config"
+        action="action_giga_dashboard_tag"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_giga_dashboard_settings"
+        name="Settings"
+        parent="menu_giga_dashboard_config"
+        action="action_giga_dashboard_settings"
+        sequence="20"
+    />
+</odoo>
