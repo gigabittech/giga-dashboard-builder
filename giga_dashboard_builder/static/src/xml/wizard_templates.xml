@@ -12,7 +12,7 @@
                 <div class="giga-wizard__header">
                     <div>
                         <div class="giga-wizard__title">
-                            <t t-if="state.step < 6">Add Widget</t>
+                            <t t-if="state.step &lt; 6">Add Widget</t>
                             <t t-else="">Widget Added!</t>
                         </div>
                         <div class="giga-wizard__subtitle">
@@ -30,7 +30,7 @@
                 </div>
 
                 <!-- Step Indicators -->
-                <div class="giga-wizard__steps" t-if="state.step < 6">
+                <div class="giga-wizard__steps" t-if="state.step &lt; 6">
                     <t t-foreach="stepDefs" t-as="step" t-key="step.num">
                         <div t-attf-class="giga-wizard__step #{stepState(step.num)}">
                             <div class="giga-wizard__step-num">
@@ -279,7 +279,7 @@
                 </div>
 
                 <!-- Footer Navigation -->
-                <t t-if="state.step < 6">
+                <t t-if="state.step &lt; 6">
                     <div class="giga-wizard__footer">
                         <button class="giga-btn giga-btn--ghost"
                             t-on-click="prev"

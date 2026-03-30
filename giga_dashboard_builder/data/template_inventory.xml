@@ -31,14 +31,13 @@
     </record>
 
     <record id="widget_inv_stock_value" model="giga.dashboard.widget">
-        <field name="name">Stock Valuation</field>
+        <field name="name">Stock On Hand</field>
         <field name="dashboard_id" ref="template_inventory_dashboard"/>
         <field name="widget_type">kpi_card</field>
-        <field name="model_id" search="[('model','=','stock.valuation.layer')]"/>
-        <field name="measure_field_id" search="[('model_id.model','=','stock.valuation.layer'),('name','=','value')]"/>
-        <field name="measure_operation">sum</field>
+        <field name="model_id" search="[('model','=','stock.quant')]"/>
+        <field name="measure_operation">count</field>
         <field name="color_scheme">indigo</field>
-        <field name="icon">fa-dollar</field>
+        <field name="icon">fa-cubes</field>
         <field name="sequence">2</field>
     </record>
 

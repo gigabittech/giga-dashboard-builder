@@ -5,7 +5,7 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//div[hasclass('settings')]" position="inside">
+            <xpath expr="//form" position="inside">
                 <div class="app_settings_block" data-string="Giga Dashboard Builder"
                     string="Giga Dashboard Builder" data-key="giga_dashboard_builder">
                     <h2>Giga Dashboard Builder</h2>

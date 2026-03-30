@@ -34,7 +34,7 @@
                     <!-- Date Filter -->
                     <GigaDateFilter
                         currentFilter="store.state.dateFilter"
-                        onFilterChange.bind="onDateFilterChange"
+                        onFilterChange="onDateFilterChange"
                     />
 
                     <div class="giga-toolbar__spacer"/>
@@ -134,9 +134,9 @@
                                 widget="widget"
                                 dataState="getDataState(widget.id)"
                                 isEditMode="isEditMode"
-                                onDelete.bind="deleteWidget"
-                                onDuplicate.bind="duplicateWidget"
-                                onRefresh.bind="refreshWidget"
+                                onDelete="deleteWidget"
+                                onDuplicate="duplicateWidget"
+                                onRefresh="refreshWidget"
                             />
                         </t>
 
@@ -155,8 +155,8 @@
             <t t-if="ui.showWizard">
                 <GigaWidgetWizard
                     dashboardId="dashboard.id"
-                    onClose.bind="closeWizard"
-                    onSuccess.bind="onWidgetCreated"
+                    onClose="closeWizard"
+                    onSuccess="onWidgetCreated"
                 />
             </t>
 

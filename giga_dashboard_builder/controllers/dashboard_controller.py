@@ -17,7 +17,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/widget_data',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -39,7 +39,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/batch_widget_data',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -69,7 +69,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/save_layout',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -92,7 +92,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/load_dashboard',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -146,7 +146,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/available_models',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -156,7 +156,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/model_fields',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -173,7 +173,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/my_dashboards',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -200,7 +200,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/create_widget',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -222,7 +222,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/delete_widget',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -238,7 +238,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/update_widget',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -260,7 +260,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/duplicate_widget',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )
@@ -281,7 +281,7 @@ class GigaDashboardController(http.Controller):
 
     @http.route(
         '/giga_dashboard/settings',
-        type='json',
+        type='jsonrpc',
         auth='user',
         methods=['POST'],
     )

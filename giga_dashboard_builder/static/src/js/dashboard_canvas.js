@@ -10,8 +10,6 @@ import {
     onMounted,
     onWillUnmount,
     useRef,
-    useEnv,
-    xml,
 } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 
@@ -26,9 +24,12 @@ import { FullscreenManager }   from "./fullscreen_manager";
 class GigaDashboardApp extends Component {
     static template = 'giga_dashboard.App';
     static components = { GigaWidgetCell, GigaWidgetWizard, GigaDateFilter };
+    static props = {
+        action: { type: Object, optional: true },
+        actionStack: { type: Array, optional: true },
+    };
 
     setup() {
-        this.env = useEnv();
         this.canvasRef  = useRef('canvas');
         this.appRef     = useRef('app');
         this.gridRef    = useRef('grid');
@@ -37,10 +38,8 @@ class GigaDashboardApp extends Component {
         this.exportMgr    = new ExportManager();
         this.fullscreenMgr = new FullscreenManager();
 
-        // Get dashboard_id from action context
-        const dashboardId = this.env.config?.dashboard_id
-            || (this.props.action?.context?.dashboard_id)
-            || null;
+        // Get dashboard_id from action context (Odoo 19 passes action as a prop)
+        const dashboardId = this.props.action?.context?.dashboard_id || null;
 
         this.store = new GigaDashboardStore(dashboardId);
 
@@ -195,4 +194,6 @@ class GigaDashboardApp extends Component {
 }
 
 // Register as Odoo client action
-registry.category("actions").add("giga_dashboard_canvas", GigaDashboardApp);
+registry.category("actions").add("giga_dashboard_canvas", {
+    Component: GigaDashboardApp
+});

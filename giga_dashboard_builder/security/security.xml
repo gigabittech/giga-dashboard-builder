@@ -16,6 +16,11 @@
             <field name="comment">Can manage all dashboards, templates, and settings.</field>
         </record>
 
+        <!-- Make dashboards visible to regular internal users -->
+        <record id="base.group_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('giga_dashboard_builder.group_giga_dashboard_user'))]"/>
+        </record>
+
         <!-- ================================================================
              RECORD RULES — giga.dashboard
              ================================================================ -->

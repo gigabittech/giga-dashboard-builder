@@ -1,0 +1,1149 @@
+﻿docker : 2026-03-24 08:33:17,880 1 WARNING ? 
+odoo.tools.config: missing 
+--http-interface/http_interface, using 0.0.0.0 by 
+default, will change to 127.0.0.1 in 20.0 
+At line:1 char:1
++ docker logs gigadashboardbuilder-odoo-1 > 
+odoo_logs.txt 2>&1; Get-Con ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-03- 
+   24 08:3....0.0.1 in 20.0 :String) [], RemoteExcep  
+  tion
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-03-24 08:33:17,881 1 INFO ? odoo: Odoo version 
+19.0-20260305 
+2026-03-24 08:33:17,882 1 INFO ? odoo: Using 
+configuration file at /etc/odoo/odoo.conf 
+2026-03-24 08:33:17,882 1 INFO ? odoo: addons paths: _
+NamespacePath(['/usr/lib/python3/dist-packages/odoo/ad
+dons', '/var/lib/odoo/addons/19.0', 
+'/mnt/extra-addons', 
+'/usr/lib/python3/dist-packages/addons']) 
+2026-03-24 08:33:17,882 1 INFO ? odoo: database: 
+odoo@db:5432 
+2026-03-24 08:33:15,989 1 INFO ? odoo.service.server: 
+Watching addons folder 
+/usr/lib/python3/dist-packages/odoo/addons 
+2026-03-24 08:33:15,989 1 INFO ? odoo.service.server: 
+Watching addons folder /var/lib/odoo/addons/19.0 
+2026-03-24 08:33:15,989 1 INFO ? odoo.service.server: 
+Watching addons folder /mnt/extra-addons 
+2026-03-24 08:33:15,989 1 INFO ? odoo.service.server: 
+Watching addons folder 
+/usr/lib/python3/dist-packages/addons 
+2026-03-24 08:33:19,944 1 INFO ? odoo.service.server: 
+AutoReload watcher running with watchdog 
+2026-03-24 08:33:19,944 1 INFO ? odoo.service.server: 
+HTTP service (werkzeug) running on d834be388741:8069 
+2026-03-24 08:33:20,039 1 INFO giga_dev 
+odoo.modules.loading: Initializing database giga_dev 
+2026-03-24 08:33:21,298 1 INFO giga_dev 
+odoo.modules.loading: loading 1 modules... 
+2026-03-24 08:33:21,298 1 INFO giga_dev 
+odoo.modules.loading: Loading module base (1/1) 
+2026-03-24 08:33:21,316 1 INFO giga_dev 
+odoo.registry: module base: creating or updating 
+database tables 
+2026-03-24 08:33:21,684 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.module.module.menus_by_module 
+2026-03-24 08:33:21,684 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.module.module.reports_by_module 
+2026-03-24 08:33:21,684 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.module.module.views_by_module 
+2026-03-24 08:33:21,809 1 INFO giga_dev odoo.models: 
+Prepare computation of res.partner.user_id 
+2026-03-24 08:33:21,810 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+res.partner.commercial_partner_id 
+2026-03-24 08:33:21,810 1 INFO giga_dev odoo.models: 
+Prepare computation of res.partner.complete_name 
+2026-03-24 08:33:21,810 1 INFO giga_dev odoo.models: 
+Prepare computation of res.partner.lang 
+2026-03-24 08:33:21,810 1 INFO giga_dev odoo.models: 
+Prepare computation of res.partner.company_registry 
+2026-03-24 08:33:21,810 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+res.partner.commercial_company_name 
+2026-03-24 08:33:21,810 1 INFO giga_dev odoo.models: 
+Prepare computation of res.partner.properties 
+2026-03-24 08:33:21,810 1 INFO giga_dev odoo.models: 
+Prepare computation of res.partner.partner_share 
+2026-03-24 08:33:21,859 1 INFO giga_dev odoo.models: 
+Prepare computation of res.currency.decimal_places 
+2026-03-24 08:33:21,884 1 INFO giga_dev odoo.models: 
+Prepare computation of res.company.uses_default_logo 
+2026-03-24 08:33:21,884 1 INFO giga_dev odoo.models: 
+Prepare computation of res.company.logo_web 
+2026-03-24 08:33:21,887 1 INFO giga_dev odoo.models: 
+Computing parent_path for table res_company... 
+2026-03-24 08:33:21,921 1 INFO giga_dev odoo.models: 
+Prepare computation of res.users.signature 
+2026-03-24 08:33:21,921 1 INFO giga_dev odoo.models: 
+Prepare computation of res.users.share 
+2026-03-24 08:33:23,171 1 INFO giga_dev 
+odoo.modules.loading: loading base/data/res_bank.xml 
+2026-03-24 08:33:23,176 1 INFO giga_dev 
+odoo.modules.loading: loading base/data/res.lang.csv 
+2026-03-24 08:33:23,206 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/res_lang_data.xml 
+2026-03-24 08:33:23,246 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/res_partner_data.xml 
+2026-03-24 08:33:23,281 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/res_currency_data.xml 
+2026-03-24 08:33:23,660 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/res_company_data.xml 
+2026-03-24 08:33:23,668 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/res_users_data.xml 
+2026-03-24 08:33:24,388 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/report_paperformat_data.xml 
+2026-03-24 08:33:24,417 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/res_country_data.xml 
+2026-03-24 08:33:24,782 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/ir_demo_data.xml 
+2026-03-24 08:33:24,793 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/security/base_groups.xml 
+2026-03-24 08:33:24,921 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/security/base_security.xml 
+2026-03-24 08:33:25,044 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/wizard/wizard_ir_model_menu_create_views.xml 
+2026-03-24 08:33:25,054 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/base_menus.xml 
+2026-03-24 08:33:25,116 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/decimal_precision_views.xml 
+2026-03-24 08:33:25,135 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_config_views.xml 
+2026-03-24 08:33:25,142 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/res.country.state.csv 
+2026-03-24 08:33:25,375 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_actions_views.xml 
+2026-03-24 08:33:25,536 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_asset_views.xml 
+2026-03-24 08:33:25,551 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_config_parameter_views.xml 
+2026-03-24 08:33:25,569 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_cron_views.xml 
+2026-03-24 08:33:25,592 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_cron_trigger_views.xml 
+2026-03-24 08:33:25,609 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_filters_views.xml 
+2026-03-24 08:33:25,637 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_mail_server_views.xml 
+2026-03-24 08:33:25,661 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_model_views.xml 
+2026-03-24 08:33:25,804 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_attachment_views.xml 
+2026-03-24 08:33:25,826 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_rule_views.xml 
+2026-03-24 08:33:25,845 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_sequence_views.xml 
+2026-03-24 08:33:25,866 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_ui_menu_views.xml 
+2026-03-24 08:33:25,886 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_ui_view_views.xml 
+2026-03-24 08:33:25,928 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_default_views.xml 
+2026-03-24 08:33:25,951 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/ir_config_parameter_data.xml 
+2026-03-24 08:33:25,954 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/ir_cron_data.xml 
+2026-03-24 08:33:25,967 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/report/ir_model_report.xml 
+2026-03-24 08:33:25,971 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/report/ir_model_templates.xml 
+2026-03-24 08:33:25,986 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_logging_views.xml 
+2026-03-24 08:33:26,007 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_qweb_widget_templates.xml 
+2026-03-24 08:33:26,026 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_module_views.xml 
+2026-03-24 08:33:26,078 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/ir_module_category_data.xml 
+2026-03-24 08:33:26,109 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/ir_module_module.xml 
+2026-03-24 08:33:26,156 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/report/ir_module_reports.xml 
+2026-03-24 08:33:26,160 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/report/ir_module_report_templates.xml 
+2026-03-24 08:33:26,174 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/wizard/base_module_update_views.xml 
+2026-03-24 08:33:26,187 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/wizard/base_language_install_views.xml 
+2026-03-24 08:33:26,201 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/wizard/base_import_language_views.xml 
+2026-03-24 08:33:26,211 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/wizard/base_module_upgrade_views.xml 
+2026-03-24 08:33:26,231 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/wizard/base_module_uninstall_views.xml 
+2026-03-24 08:33:26,240 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/wizard/base_export_language_views.xml 
+2026-03-24 08:33:26,251 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/wizard/base_partner_merge_views.xml 
+2026-03-24 08:33:26,264 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/data/ir_demo_failure_data.xml 
+2026-03-24 08:33:26,280 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/ir_profile_views.xml 
+2026-03-24 08:33:26,301 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_company_views.xml 
+2026-03-24 08:33:26,320 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_lang_views.xml 
+2026-03-24 08:33:26,337 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_partner_views.xml 
+2026-03-24 08:33:26,407 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_bank_views.xml 
+2026-03-24 08:33:26,437 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_country_views.xml 
+2026-03-24 08:33:26,496 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_currency_views.xml 
+2026-03-24 08:33:26,536 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_groups_views.xml 
+2026-03-24 08:33:26,574 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_users_views.xml 
+2026-03-24 08:33:26,650 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_users_apikeys_views.xml 
+2026-03-24 08:33:26,656 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_device_views.xml 
+2026-03-24 08:33:26,674 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_users_identitycheck_views.xml 
+2026-03-24 08:33:26,684 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/res_config_settings_views.xml 
+2026-03-24 08:33:26,695 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/views/report_paperformat_views.xml 
+2026-03-24 08:33:26,731 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base/security/ir.model.access.csv 
+2026-03-24 08:33:26,839 1 INFO giga_dev 
+odoo.modules.loading: Module base loaded in 5.54s, 
+8584 queries (+8584 other) 
+2026-03-24 08:33:26,839 1 INFO giga_dev 
+odoo.modules.loading: 1 modules loaded in 5.54s, 8584 
+queries (+8584 extra) 
+2026-03-24 08:33:26,841 1 INFO giga_dev 
+odoo.modules.loading: updating modules list 
+2026-03-24 08:33:26,842 1 INFO giga_dev 
+odoo.addons.base.models.ir_module: ALLOW access to 
+module.update_list on [] to user __system__ #1 via 
+n/a 
+2026-03-24 08:33:27,580 1 INFO giga_dev 
+odoo.addons.base.models.ir_module: ALLOW access to 
+module.button_install on ['Giga Dashboard Builder'] 
+to user __system__ #1 via n/a 
+2026-03-24 08:33:27,644 1 INFO giga_dev 
+odoo.modules.loading: loading 28 modules... 
+2026-03-24 08:33:27,644 1 INFO giga_dev 
+odoo.modules.loading: Loading module rpc (2/28) 
+2026-03-24 08:33:27,659 1 INFO giga_dev 
+odoo.modules.loading: Module rpc loaded in 0.01s, 9 
+queries (+9 other) 
+2026-03-24 08:33:27,659 1 INFO giga_dev 
+odoo.modules.loading: Loading module web (3/28) 
+2026-03-24 08:33:27,684 1 INFO giga_dev 
+odoo.registry: module web: creating or updating 
+database tables 
+2026-03-24 08:33:28,163 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/security/ir.model.access.csv 
+2026-03-24 08:33:28,177 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/security/web_security.xml 
+2026-03-24 08:33:28,197 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/views/webclient_templates.xml 
+2026-03-24 08:33:28,269 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/views/report_templates.xml 
+2026-03-24 08:33:28,400 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/views/base_document_layout_views.xml 
+2026-03-24 08:33:28,413 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/views/partner_view.xml 
+2026-03-24 08:33:28,419 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/views/speedscope_template.xml 
+2026-03-24 08:33:28,426 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/views/memory_template.xml 
+2026-03-24 08:33:28,433 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/views/speedscope_config_wizard.xml 
+2026-03-24 08:33:28,442 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/views/neutralize_views.xml 
+2026-03-24 08:33:28,450 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/views/ir_ui_view_views.xml 
+2026-03-24 08:33:28,464 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/data/ir_attachment.xml 
+2026-03-24 08:33:28,468 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web/data/report_layout.xml 
+2026-03-24 08:33:28,504 1 INFO giga_dev 
+odoo.modules.loading: Module web loaded in 0.85s, 
+1316 queries (+1316 other) 
+2026-03-24 08:33:28,504 1 INFO giga_dev 
+odoo.modules.loading: Loading module api_doc (4/28) 
+2026-03-24 08:33:28,511 1 INFO giga_dev 
+odoo.registry: module api_doc: creating or updating 
+database tables 
+2026-03-24 08:33:28,523 1 INFO giga_dev 
+odoo.modules.loading: loading 
+api_doc/security/res_groups.xml 
+2026-03-24 08:33:28,540 1 INFO giga_dev 
+odoo.modules.loading: loading 
+api_doc/views/docclient.xml 
+2026-03-24 08:33:28,556 1 INFO giga_dev 
+odoo.modules.loading: Module api_doc loaded in 0.05s, 
+65 queries (+65 other) 
+2026-03-24 08:33:28,556 1 INFO giga_dev 
+odoo.modules.loading: Loading module auth_totp (5/28) 
+2026-03-24 08:33:28,576 1 INFO giga_dev 
+odoo.registry: module auth_totp: creating or updating 
+database tables 
+2026-03-24 08:33:28,654 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp/security/security.xml 
+2026-03-24 08:33:28,672 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp/security/ir.model.access.csv 
+2026-03-24 08:33:28,678 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp/data/ir_action_data.xml 
+2026-03-24 08:33:28,684 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp/views/res_users_views.xml 
+2026-03-24 08:33:28,716 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp/views/templates.xml 
+2026-03-24 08:33:28,723 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp/wizard/auth_totp_wizard_views.xml 
+2026-03-24 08:33:28,741 1 INFO giga_dev 
+odoo.modules.loading: Module auth_totp loaded in 
+0.19s, 231 queries (+231 other) 
+2026-03-24 08:33:28,742 1 INFO giga_dev 
+odoo.modules.loading: Loading module base_import 
+(6/28) 
+2026-03-24 08:33:28,766 1 INFO giga_dev 
+odoo.registry: module base_import: creating or 
+updating database tables 
+2026-03-24 08:33:29,127 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base_import/security/ir.model.access.csv 
+2026-03-24 08:33:29,139 1 INFO giga_dev 
+odoo.modules.loading: Module base_import loaded in 
+0.40s, 956 queries (+956 other) 
+2026-03-24 08:33:29,139 1 INFO giga_dev 
+odoo.modules.loading: Loading module 
+base_import_module (7/28) 
+2026-03-24 08:33:29,149 1 INFO giga_dev 
+odoo.registry: module base_import_module: creating or 
+updating database tables 
+2026-03-24 08:33:29,199 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base_import_module/security/ir.model.access.csv 
+2026-03-24 08:33:29,205 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base_import_module/views/base_import_module_view.xml 
+2026-03-24 08:33:29,220 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base_import_module/views/ir_module_views.xml 
+2026-03-24 08:33:29,266 1 INFO giga_dev 
+odoo.modules.loading: Module base_import_module 
+loaded in 0.13s, 185 queries (+185 other) 
+2026-03-24 08:33:29,266 1 INFO giga_dev 
+odoo.modules.loading: Loading module base_setup 
+(8/28) 
+2026-03-24 08:33:29,276 1 INFO giga_dev 
+odoo.registry: module base_setup: creating or 
+updating database tables 
+2026-03-24 08:33:29,315 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base_setup/data/base_setup_data.xml 
+2026-03-24 08:33:29,320 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base_setup/views/res_config_settings_views.xml 
+2026-03-24 08:33:29,345 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base_setup/views/res_partner_views.xml 
+2026-03-24 08:33:29,365 1 INFO giga_dev 
+odoo.modules.loading: Module base_setup loaded in 
+0.10s, 158 queries (+158 other) 
+2026-03-24 08:33:29,365 1 INFO giga_dev 
+odoo.modules.loading: Loading module bus (9/28) 
+2026-03-24 08:33:29,383 1 INFO giga_dev 
+odoo.registry: module bus: creating or updating 
+database tables 
+2026-03-24 08:33:29,473 1 INFO giga_dev 
+odoo.modules.loading: loading 
+bus/security/ir.model.access.csv 
+2026-03-24 08:33:29,488 1 INFO giga_dev 
+odoo.modules.loading: Module bus loaded in 0.12s, 152 
+queries (+152 other) 
+2026-03-24 08:33:29,488 1 INFO giga_dev 
+odoo.modules.loading: Loading module web_tour (10/28) 
+2026-03-24 08:33:29,497 1 INFO giga_dev 
+odoo.registry: module web_tour: creating or updating 
+database tables 
+2026-03-24 08:33:29,501 1 INFO giga_dev odoo.models: 
+Prepare computation of res.users.tour_enabled 
+2026-03-24 08:33:29,593 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web_tour/security/ir.model.access.csv 
+2026-03-24 08:33:29,602 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web_tour/views/tour_views.xml 
+2026-03-24 08:33:29,656 1 INFO giga_dev 
+odoo.modules.loading: Module web_tour loaded in 
+0.17s, 183 queries (+183 other) 
+2026-03-24 08:33:29,656 1 INFO giga_dev 
+odoo.modules.loading: Loading module auth_passkey 
+(11/28) 
+2026-03-24 08:33:29,704 1 INFO giga_dev 
+odoo.registry: module auth_passkey: creating or 
+updating database tables 
+2026-03-24 08:33:29,758 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_passkey/views/auth_passkey_key_views.xml 
+2026-03-24 08:33:29,776 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_passkey/views/auth_passkey_login_templates.xml 
+2026-03-24 08:33:29,794 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_passkey/views/res_users_identitycheck_views.xml 
+2026-03-24 08:33:29,803 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_passkey/views/res_users_views.xml 
+2026-03-24 08:33:29,827 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_passkey/security/ir.model.access.csv 
+2026-03-24 08:33:29,833 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_passkey/security/security.xml 
+2026-03-24 08:33:29,854 1 INFO giga_dev 
+odoo.modules.loading: Module auth_passkey loaded in 
+0.20s, 239 queries (+239 other) 
+2026-03-24 08:33:29,854 1 INFO giga_dev 
+odoo.modules.loading: Loading module html_editor 
+(12/28) 
+2026-03-24 08:33:30,035 1 INFO giga_dev 
+odoo.registry: module html_editor: creating or 
+updating database tables 
+2026-03-24 08:33:30,408 1 INFO giga_dev 
+odoo.modules.loading: loading 
+html_editor/security/ir.model.access.csv 
+2026-03-24 08:33:30,422 1 INFO giga_dev 
+odoo.modules.loading: Module html_editor loaded in 
+0.57s, 1034 queries (+1034 other) 
+2026-03-24 08:33:30,422 1 INFO giga_dev 
+odoo.modules.loading: Loading module iap (13/28) 
+2026-03-24 08:33:30,425 1 INFO giga_dev 
+odoo.registry: module iap: creating or updating 
+database tables 
+2026-03-24 08:33:30,486 1 INFO giga_dev 
+odoo.modules.loading: loading iap/data/services.xml 
+2026-03-24 08:33:30,490 1 INFO giga_dev 
+odoo.modules.loading: loading 
+iap/security/ir.model.access.csv 
+2026-03-24 08:33:30,497 1 INFO giga_dev 
+odoo.modules.loading: loading 
+iap/security/ir_rule.xml 
+2026-03-24 08:33:30,504 1 INFO giga_dev 
+odoo.modules.loading: loading iap/views/iap_views.xml 
+2026-03-24 08:33:30,532 1 INFO giga_dev 
+odoo.modules.loading: loading 
+iap/views/res_config_settings.xml 
+2026-03-24 08:33:30,557 1 INFO giga_dev 
+odoo.modules.loading: Module iap loaded in 0.13s, 194 
+queries (+194 other) 
+2026-03-24 08:33:30,557 1 INFO giga_dev 
+odoo.modules.loading: Loading module mail (14/28) 
+2026-03-24 08:33:30,603 1 INFO giga_dev 
+odoo.registry: module mail: creating or updating 
+database tables 
+2026-03-24 08:33:30,927 1 INFO giga_dev odoo.models: 
+Prepare computation of ir.actions.server.partner_ids 
+2026-03-24 08:33:30,927 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.activity_user_id 
+2026-03-24 08:33:30,927 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.activity_type_id 
+2026-03-24 08:33:30,927 1 INFO giga_dev odoo.models: 
+Prepare computation of ir.actions.server.template_id 
+2026-03-24 08:33:30,927 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.activity_date_deadline_range 
+2026-03-24 08:33:30,927 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.activity_summary 
+2026-03-24 08:33:30,927 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.followers_type 
+2026-03-24 08:33:30,927 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.followers_partner_field_name 
+2026-03-24 08:33:30,927 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.mail_post_method 
+2026-03-24 08:33:30,928 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.activity_date_deadline_range_type 
+2026-03-24 08:33:30,928 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.activity_user_type 
+2026-03-24 08:33:30,928 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.activity_user_field_name 
+2026-03-24 08:33:30,928 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.activity_note 
+2026-03-24 08:33:30,928 1 INFO giga_dev odoo.models: 
+Prepare computation of 
+ir.actions.server.mail_post_autofollow 
+2026-03-24 08:33:30,982 1 INFO giga_dev odoo.models: 
+Prepare computation of res.users.notification_type 
+2026-03-24 08:33:31,063 1 INFO giga_dev odoo.models: 
+Prepare computation of res.partner.email_normalized 
+<string>:38: (ERROR/3) Unexpected indentation.
+<string>:43: (WARNING/2) Block quote ends without a 
+blank line; unexpected unindent.
+2026-03-24 08:33:32,300 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/mail_groups.xml 
+2026-03-24 08:33:32,317 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/wizard/mail_activity_schedule_views.xml 
+2026-03-24 08:33:32,328 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/wizard/mail_blacklist_remove_views.xml 
+2026-03-24 08:33:32,334 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/wizard/mail_compose_message_views.xml 
+2026-03-24 08:33:32,349 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/wizard/mail_template_preview_views.xml 
+2026-03-24 08:33:32,357 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/wizard/mail_followers_edit_views.xml 
+2026-03-24 08:33:32,368 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/wizard/mail_template_reset_views.xml 
+2026-03-24 08:33:32,378 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/fetchmail_views.xml 
+2026-03-24 08:33:32,402 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/ir_cron_views.xml 
+2026-03-24 08:33:32,424 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/ir_filters_views.xml 
+2026-03-24 08:33:32,448 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/ir_mail_server_views.xml 
+2026-03-24 08:33:32,462 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_message_subtype_views.xml 
+2026-03-24 08:33:32,483 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_tracking_value_views.xml 
+2026-03-24 08:33:32,503 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_notification_views.xml 
+2026-03-24 08:33:32,529 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_message_views.xml 
+2026-03-24 08:33:32,583 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_message_schedule_views.xml 
+2026-03-24 08:33:32,622 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_mail_views.xml 
+2026-03-24 08:33:32,662 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_followers_views.xml 
+2026-03-24 08:33:32,678 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_ice_server_views.xml 
+2026-03-24 08:33:32,709 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/discuss_channel_member_views.xml 
+2026-03-24 08:33:32,727 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/discuss_channel_rtc_session_views.xml 
+2026-03-24 08:33:32,750 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_link_preview_views.xml 
+2026-03-24 08:33:32,772 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/discuss/discuss_gif_favorite_views.xml 
+2026-03-24 08:33:32,788 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/discuss_channel_views.xml 
+2026-03-24 08:33:32,827 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_canned_response_views.xml 
+2026-03-24 08:33:32,861 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/res_role_views.xml 
+2026-03-24 08:33:32,882 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_activity_views.xml 
+2026-03-24 08:33:33,008 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_activity_plan_views.xml 
+2026-03-24 08:33:33,063 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_activity_plan_template_views.xml 
+2026-03-24 08:33:33,077 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/res_config_settings_views.xml 
+2026-03-24 08:33:33,113 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/ir_config_parameter_data.xml 
+2026-03-24 08:33:33,119 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/res_partner_data.xml 
+2026-03-24 08:33:33,186 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/mail_message_subtype_data.xml 
+2026-03-24 08:33:33,196 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/mail_templates_chatter.xml 
+2026-03-24 08:33:33,231 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/mail_templates_email_layouts.xml 
+2026-03-24 08:33:33,264 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/mail_templates_mailgateway.xml 
+2026-03-24 08:33:33,290 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/discuss_channel_data.xml 
+2026-03-24 08:33:33,329 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/mail_activity_type_data.xml 
+2026-03-24 08:33:33,342 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/security_notifications_templates.xml 
+2026-03-24 08:33:33,350 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/ir_cron_data.xml 
+2026-03-24 08:33:33,440 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/ir_actions_client.xml 
+2026-03-24 08:33:33,446 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/security/mail_security.xml 
+2026-03-24 08:33:33,583 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/security/ir.model.access.csv 
+2026-03-24 08:33:33,619 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/discuss_public_templates.xml 
+2026-03-24 08:33:33,626 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_alias_domain_views.xml 
+2026-03-24 08:33:33,642 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_alias_views.xml 
+2026-03-24 08:33:33,663 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_gateway_allowed_views.xml 
+2026-03-24 08:33:33,676 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_guest_views.xml 
+2026-03-24 08:33:33,689 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_message_reaction_views.xml 
+2026-03-24 08:33:33,702 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_templates_public.xml 
+2026-03-24 08:33:33,715 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/res_users_views.xml 
+2026-03-24 08:33:33,757 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/res_users_settings_views.xml 
+2026-03-24 08:33:33,775 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_template_views.xml 
+2026-03-24 08:33:33,804 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/ir_actions_server_views.xml 
+2026-03-24 08:33:33,832 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/ir_model_views.xml 
+2026-03-24 08:33:33,876 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/res_partner_views.xml 
+2026-03-24 08:33:33,939 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_blacklist_views.xml 
+2026-03-24 08:33:33,959 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_menus.xml 
+2026-03-24 08:33:34,243 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/discuss/discuss_menus.xml 
+2026-03-24 08:33:34,250 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/discuss/discuss_call_history_views.xml 
+2026-03-24 08:33:34,268 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/res_company_views.xml 
+2026-03-24 08:33:34,283 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/views/mail_scheduled_message_views.xml 
+2026-03-24 08:33:34,294 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/mail_canned_response_data.xml 
+2026-03-24 08:33:34,306 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/mail_templates_invite.xml 
+2026-03-24 08:33:34,332 1 INFO giga_dev 
+odoo.modules.loading: loading 
+mail/data/web_tour_tour.xml 
+2026-03-24 08:33:34,388 1 INFO giga_dev 
+odoo.modules.loading: Module mail loaded in 3.83s, 
+5182 queries (+5183 other) 
+2026-03-24 08:33:34,389 1 INFO giga_dev 
+odoo.modules.loading: Loading module web_unsplash 
+(15/28) 
+2026-03-24 08:33:34,405 1 INFO giga_dev 
+odoo.registry: module web_unsplash: creating or 
+updating database tables 
+2026-03-24 08:33:34,481 1 INFO giga_dev 
+odoo.modules.loading: loading 
+web_unsplash/views/res_config_settings_view.xml 
+2026-03-24 08:33:34,532 1 INFO giga_dev 
+odoo.modules.loading: Module web_unsplash loaded in 
+0.14s, 126 queries (+126 other) 
+2026-03-24 08:33:34,532 1 INFO giga_dev 
+odoo.modules.loading: Loading module auth_signup 
+(16/28) 
+2026-03-24 08:33:34,547 1 INFO giga_dev 
+odoo.registry: module auth_signup: creating or 
+updating database tables 
+2026-03-24 08:33:34,631 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_signup/data/ir_config_parameter_data.xml 
+2026-03-24 08:33:34,638 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_signup/data/ir_cron_data.xml 
+2026-03-24 08:33:34,663 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_signup/data/mail_template_data.xml 
+2026-03-24 08:33:34,756 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_signup/views/res_config_settings_views.xml 
+2026-03-24 08:33:34,787 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_signup/views/res_users_views.xml 
+2026-03-24 08:33:34,836 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_signup/views/auth_signup_login_templates.xml 
+2026-03-24 08:33:34,875 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_signup/views/auth_signup_templates_email.xml 
+2026-03-24 08:33:34,885 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_signup/views/webclient_templates.xml 
+2026-03-24 08:33:34,913 1 INFO giga_dev 
+odoo.modules.loading: Module auth_signup loaded in 
+0.38s, 291 queries (+291 other) 
+2026-03-24 08:33:34,914 1 INFO giga_dev 
+odoo.modules.loading: Loading module auth_totp_mail 
+(17/28) 
+2026-03-24 08:33:34,924 1 INFO giga_dev 
+odoo.registry: module auth_totp_mail: creating or 
+updating database tables 
+2026-03-24 08:33:34,958 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp_mail/data/ir_action_data.xml 
+2026-03-24 08:33:34,982 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp_mail/data/mail_template_data.xml 
+2026-03-24 08:33:35,018 1 INFO giga_dev 
+odoo.modules.loading: loading auth_totp_mail/data/secu
+rity_notifications_template.xml 
+2026-03-24 08:33:35,035 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp_mail/views/res_config_settings_views.xml 
+2026-03-24 08:33:35,062 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp_mail/views/res_users_views.xml 
+2026-03-24 08:33:35,093 1 INFO giga_dev 
+odoo.modules.loading: loading 
+auth_totp_mail/views/templates.xml 
+2026-03-24 08:33:35,124 1 INFO giga_dev 
+odoo.modules.loading: Module auth_totp_mail loaded in 
+0.21s, 217 queries (+217 other) 
+2026-03-24 08:33:35,124 1 INFO giga_dev 
+odoo.modules.loading: Loading module 
+base_install_request (18/28) 
+2026-03-24 08:33:35,130 1 INFO giga_dev 
+odoo.registry: module base_install_request: creating 
+or updating database tables 
+2026-03-24 08:33:35,202 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base_install_request/security/ir.model.access.csv 
+2026-03-24 08:33:35,216 1 INFO giga_dev 
+odoo.modules.loading: loading base_install_request/wiz
+ard/base_module_install_request_views.xml 
+2026-03-24 08:33:35,244 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base_install_request/data/mail_template_data.xml 
+2026-03-24 08:33:35,251 1 INFO giga_dev 
+odoo.modules.loading: loading base_install_request/dat
+a/mail_templates_module_install.xml 
+2026-03-24 08:33:35,260 1 INFO giga_dev 
+odoo.modules.loading: loading 
+base_install_request/views/ir_module_module_views.xml 
+2026-03-24 08:33:35,310 1 INFO giga_dev 
+odoo.modules.loading: Module base_install_request 
+loaded in 0.19s, 161 queries (+161 other) 
+2026-03-24 08:33:35,310 1 INFO giga_dev 
+odoo.modules.loading: Loading module 
+giga_dashboard_builder (19/28) 
+2026-03-24 08:33:35,688 1 WARNING giga_dev 
+py.warnings: /mnt/extra-addons/giga_dashboard_builder/
+controllers/dashboard_controller.py:11: 
+DeprecationWarning: Since 19.0, @route(type='json') 
+is a deprecated alias to @route(type='jsonrpc')
+  File "/usr/bin/odoo", line 6, in <module>
+    odoo.cli.main()
+  File 
+"/usr/lib/python3/dist-packages/odoo/cli/command.py", 
+line 133, in main
+    command().run(args)
+  File 
+"/usr/lib/python3/dist-packages/odoo/cli/server.py", 
+line 127, in run
+    main(args)
+  File 
+"/usr/lib/python3/dist-packages/odoo/cli/server.py", 
+line 118, in main
+    rc = server.start(preload=config['db_name'], 
+stop=stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/se
+rver.py", line 1596, in start
+    rc = server.run(preload, stop)
+  File "/usr/lib/python3/dist-packages/odoo/service/se
+rver.py", line 668, in run
+    rc = preload_registries(preload)
+  File "/usr/lib/python3/dist-packages/odoo/service/se
+rver.py", line 1510, in preload_registries
+    registry = Registry.new(dbname, 
+update_module=update_module, 
+install_modules=config['init'], 
+upgrade_modules=config['update'], 
+reinit_modules=config['reinit'])
+  File 
+"/usr/lib/python3/dist-packages/odoo/tools/func.py", 
+line 88, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/orm/regist
+ry.py", line 199, in new
+    load_modules(
+  File "/usr/lib/python3/dist-packages/odoo/modules/lo
+ading.py", line 456, in load_modules
+    load_module_graph(
+  File "/usr/lib/python3/dist-packages/odoo/modules/lo
+ading.py", line 170, in load_module_graph
+    load_openerp_module(package.name)
+  File "/usr/lib/python3/dist-packages/odoo/modules/mo
+dule.py", line 505, in load_openerp_module
+    __import__(qualname)
+  File "/mnt/extra-addons/giga_dashboard_builder/__ini
+t__.py", line 3, in <module>
+    from . import controllers
+  File "/mnt/extra-addons/giga_dashboard_builder/contr
+ollers/__init__.py", line 2, in <module>
+    from . import dashboard_controller
+  File "/mnt/extra-addons/giga_dashboard_builder/contr
+ollers/dashboard_controller.py", line 11, in <module>
+    class GigaDashboardController(http.Controller):
+ 
+2026-03-24 08:33:35,689 1 WARNING giga_dev 
+odoo.registry: Model attribute '_sql_constraints' is 
+no longer supported, please define model.Constraint 
+on the model. 
+2026-03-24 08:33:35,696 1 INFO giga_dev 
+odoo.registry: module giga_dashboard_builder: 
+creating or updating database tables 
+2026-03-24 08:33:36,004 1 INFO giga_dev 
+odoo.modules.loading: loading 
+giga_dashboard_builder/security/security.xml 
+2026-03-24 08:33:36,067 1 INFO giga_dev 
+odoo.modules.loading: loading 
+giga_dashboard_builder/security/ir.model.access.csv 
+2026-03-24 08:33:36,092 1 INFO giga_dev 
+odoo.modules.loading: loading 
+giga_dashboard_builder/views/menu.xml 
+2026-03-24 08:33:36,122 1 WARNING giga_dev 
+odoo.modules.loading: Transient module states were 
+reset 
+2026-03-24 08:33:36,124 1 ERROR giga_dev 
+odoo.registry: Failed to load registry 
+2026-03-24 08:33:36,124 1 CRITICAL giga_dev 
+odoo.service.server: Failed to initialize database 
+`giga_dev`. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/conv
+ert.py", line 605, in _tag_root
+    f(rec)
+  File "/usr/lib/python3/dist-packages/odoo/tools/conv
+ert.py", line 305, in _tag_menuitem
+    act = self.env.ref(a_action).sudo()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/odoo/orm/enviro
+nments.py", line 166, in ref
+    res_model, res_id = 
+self['ir.model.data']._xmlid_to_res_model_res_id(
+                        
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/odoo/addons/bas
+e/models/ir_model.py", line 2277, in 
+_xmlid_to_res_model_res_id
+    return self._xmlid_lookup(xmlid)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"/usr/lib/python3/dist-packages/odoo/tools/cache.py", 
+line 98, in lookup
+    return self.lookup(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File 
+"/usr/lib/python3/dist-packages/odoo/tools/cache.py", 
+line 155, in lookup
+    value = self.method(*args, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/odoo/addons/bas
+e/models/ir_model.py", line 2270, in _xmlid_lookup
+    raise ValueError('External ID not found in the 
+system: %s' % xmlid)
+ValueError: External ID not found in the system: 
+giga_dashboard_builder.action_giga_dashboard_list
+
+The above exception was the direct cause of the 
+following exception:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/service/se
+rver.py", line 1510, in preload_registries
+    registry = Registry.new(dbname, 
+update_module=update_module, 
+install_modules=config['init'], 
+upgrade_modules=config['update'], 
+reinit_modules=config['reinit'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^
+  File 
+"/usr/lib/python3/dist-packages/odoo/tools/func.py", 
+line 88, in locked
+    return func(inst, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/odoo/orm/regist
+ry.py", line 199, in new
+    load_modules(
+  File "/usr/lib/python3/dist-packages/odoo/modules/lo
+ading.py", line 456, in load_modules
+    load_module_graph(
+  File "/usr/lib/python3/dist-packages/odoo/modules/lo
+ading.py", line 209, in load_module_graph
+    load_data(env, idref, 'init', kind='data', 
+package=package)
+  File "/usr/lib/python3/dist-packages/odoo/modules/lo
+ading.py", line 59, in load_data
+    convert_file(env, package.name, filename, idref, 
+mode, noupdate=kind == 'demo')
+  File "/usr/lib/python3/dist-packages/odoo/tools/conv
+ert.py", line 693, in convert_file
+    convert_xml_import(env, module, fp, idref, mode, 
+noupdate)
+  File "/usr/lib/python3/dist-packages/odoo/tools/conv
+ert.py", line 792, in convert_xml_import
+    obj.parse(doc.getroot())
+  File "/usr/lib/python3/dist-packages/odoo/tools/conv
+ert.py", line 663, in parse
+    self._tag_root(de)
+  File "/usr/lib/python3/dist-packages/odoo/tools/conv
+ert.py", line 618, in _tag_root
+    raise ParseError('while parsing %s:%s, somewhere 
+inside\n%s' % (
+odoo.tools.convert.ParseError: while parsing /mnt/extr
+a-addons/giga_dashboard_builder/views/menu.xml:17, 
+somewhere inside
+<menuitem id="menu_giga_dashboard_my" name="My 
+Dashboards" parent="menu_giga_dashboard_root" 
+action="action_giga_dashboard_list" sequence="10"/>
+2026-03-24 08:34:31,625 1 INFO giga_dev 
+odoo.modules.loading: loading 1 modules... 
+2026-03-24 08:34:31,631 1 INFO giga_dev 
+odoo.modules.loading: 1 modules loaded in 0.01s, 0 
+queries (+0 extra) 
+2026-03-24 08:34:31,633 1 INFO giga_dev 
+odoo.modules.loading: loading 18 modules... 
+2026-03-24 08:34:31,639 1 INFO giga_dev 
+odoo.modules.loading: 18 modules loaded in 0.01s, 0 
+queries (+0 extra) 
+2026-03-24 08:34:31,701 1 INFO giga_dev 
+odoo.modules.loading: Modules loaded. 
+2026-03-24 08:34:31,711 1 INFO giga_dev 
+odoo.registry: Registry loaded in 0.106s 
+2026-03-24 08:34:31,716 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Base: 
+Auto-vacuum internal data' (1) starting 
+2026-03-24 08:34:31,810 1 INFO giga_dev 
+odoo.addons.api_doc.models.ir_attachment: GC'd 0 /doc 
+cached index 
+2026-03-24 08:34:31,833 1 INFO giga_dev 
+odoo.addons.base.models.res_users: GC 
+'auth_totp.device' delete 0 entries 
+2026-03-24 08:34:31,870 1 INFO giga_dev 
+odoo.addons.base.models.res_device: GC device logs 
+delete 0 entries 
+2026-03-24 08:34:31,950 1 INFO giga_dev 
+odoo.addons.base.models.res_users: GC'd 0 user log 
+entries 
+2026-03-24 08:34:31,959 1 INFO giga_dev 
+odoo.addons.base.models.res_device: GC device logs 
+delete 0 entries 
+2026-03-24 08:34:31,988 1 INFO giga_dev 
+odoo.addons.base.models.res_users: GC 
+'res.users.apikeys' delete 0 entries 
+2026-03-24 08:34:32,037 1 INFO giga_dev 
+odoo.addons.base.models.ir_attachment: filestore gc 
+14 checked, 0 removed 
+2026-03-24 08:34:32,052 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Base: 
+Auto-vacuum internal data' (1) fully done (#loop 1; 
+done 60; remaining 0; duration 0.34s) 
+2026-03-24 08:34:32,060 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Notification: 
+Delete Notifications older than 6 Months' (5) 
+starting 
+2026-03-24 08:34:32,072 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Notification: 
+Delete Notifications older than 6 Months' (5) fully 
+done (#loop 1; done 0; remaining 0; duration 0.01s) 
+2026-03-24 08:34:32,075 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Mail: Post 
+scheduled messages' (7) starting 
+2026-03-24 08:34:32,082 1 INFO giga_dev 
+odoo.addons.mail.models.mail_scheduled_message: 
+Posting 0 scheduled messages 
+2026-03-24 08:34:32,085 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Mail: Post 
+scheduled messages' (7) fully done (#loop 1; done 0; 
+remaining 0; duration 0.01s) 
+2026-03-24 08:34:32,089 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Notification: 
+Notify scheduled messages' (8) starting 
+2026-03-24 08:34:32,097 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Notification: 
+Notify scheduled messages' (8) fully done (#loop 1; 
+done 0; remaining 0; duration 0.01s) 
+2026-03-24 08:34:32,100 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Mail: send web 
+push notification' (9) starting 
+2026-03-24 08:34:32,108 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Mail: send web 
+push notification' (9) fully done (#loop 1; done 0; 
+remaining 0; duration 0.01s) 
+2026-03-24 08:34:32,111 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Discuss: 
+channel member unmute' (10) starting 
+2026-03-24 08:34:32,119 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Discuss: 
+channel member unmute' (10) fully done (#loop 1; done 
+0; remaining 0; duration 0.01s) 
+2026-03-24 08:34:32,122 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Mail: Email 
+Queue Manager' (3) starting 
+2026-03-24 08:34:32,130 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Mail: Email 
+Queue Manager' (3) fully done (#loop 1; done 0; 
+remaining 0; duration 0.01s) 
+2026-03-24 08:34:32,133 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Users: Notify 
+About Unregistered Users' (11) starting 
+2026-03-24 08:34:32,142 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Users: Notify 
+About Unregistered Users' (11) fully done (#loop 1; 
+done 0; remaining 0; duration 0.01s) 
+2026-03-24 08:34:32,145 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Base: Portal 
+Users Deletion' (2) starting 
+2026-03-24 08:34:32,153 1 INFO giga_dev 
+odoo.addons.base.models.ir_cron: Job 'Base: Portal 
+Users Deletion' (2) fully done (#loop 1; done 0; 
+remaining 0; duration 0.01s) 

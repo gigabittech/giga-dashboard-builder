@@ -60,11 +60,11 @@
         <field name="name">Leave Requests</field>
         <field name="dashboard_id" ref="template_hr_dashboard"/>
         <field name="widget_type">bar_chart</field>
-        <field name="model_id" search="[('model','=','hr.leave')]"/>
+        <field name="model_id" search="[('model','=','resource.calendar.leaves')]"/>
         <field name="measure_operation">count</field>
-        <field name="groupby_field_id" search="[('model_id.model','=','hr.leave'),('name','=','holiday_status_id')]"/>
-        <field name="date_field_id" search="[('model_id.model','=','hr.leave'),('name','=','date_from')]"/>
-        <field name="domain">[("state","in",["validate","validate1"])]</field>
+        <field name="groupby_field_id" search="[('model_id.model','=','resource.calendar.leaves'),('name','=','holiday_id')]"/>
+        <field name="date_field_id" search="[('model_id.model','=','resource.calendar.leaves'),('name','=','date_from')]"/>
+        <field name="domain">[]</field>
         <field name="color_scheme">orange</field>
         <field name="limit">8</field>
         <field name="sequence">4</field>

@@ -32,7 +32,7 @@ Key Features:
     'currency': 'USD',
     'support': 'support@gigaverse.io',
 
-    'depends': ['base', 'web', 'mail', 'base_setup'],
+    'depends': ['base', 'web', 'mail', 'base_setup', 'sale', 'crm', 'stock', 'stock_account', 'account', 'hr', 'hr_holidays'],
 
     'data': [
         'security/security.xml',
